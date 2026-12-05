@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRACE UP</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial;margin:0;background:#0f0f1a;color:white}
+header{background:linear-gradient(90deg,#7b2ff7,#ff2e88,#ff8c00);padding:22px 15px;text-align:center}
+header h1{margin:0;font-size:32px;letter-spacing:2px}
+header p{margin:5px 0 0;font-size:11px;letter-spacing:1px;color:#ffe27a}
+.hero{margin:15px;border-radius:15px;overflow:hidden;position:relative}
+.hero img{width:100%;height:170px;object-fit:cover;display:block}
+.hero-text{position:absolute;bottom:0;left:0;right:0;padding:15px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.hero-text h2{margin:0;font-size:23px;color:#ffd700}
+.hero-text p{margin:3px 0;font-size:12px;color:#ddd}
+/* COLOURED PRAYER OF THE DAY */
+.dailyCard{background:linear-gradient(135deg,#7b2ff7,#ff2e88,#ff8c00);color:white;margin:15px;padding:18px;border-radius:18px;box-shadow:0 8px 20px rgba(255,46,136,.4)}
+.dailyCard small{color:#ffe27a;font-weight:bold}
+.dailyCard h3{margin:8px 0;color:white}
+.dailyCard p{line-height:1.7;font-size:15px}
+/* COLOURED BIBLE VERSE */
+.verseCard{background:linear-gradient(135deg,#00b894,#00cec9,#0984e3);color:white;margin:15px;padding:16px;border-radius:18px}
+.verseCard small{color:#ffe27a;font-weight:bold}
+.verseCard h3{margin:6px 0}
+.verseCard p{font-size:15px;line-height:1.6;font-style:italic}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;padding:15px;border-radius:12px;text-decoration:none;font-weight:bold;margin:10px 15px;font-size:14px;border:none;cursor:pointer}
+.pink{background:#ff2e88;color:white}
+.black{background:#111;color:white}
+.yellow{background:linear-gradient(90deg,#ffcc00,#ff8c00);color:black}
+.blue{background:#1877f2;color:white}
+.tiktokBtn{background:#000;color:white;border:1px solid #333}
+.tiktokBtn svg{width:18px;height:18px;fill:white}
+.hidden{display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px 15px}
+/* COLOURED BOOKS - NO MORE WHITE */
+.book{border-radius:15px;overflow:hidden;cursor:pointer;color:white;box-shadow:0 6px 15px rgba(0,0,0,.3)}
+.book img{width:100%;height:110px;object-fit:cover;display:block}
+.book div{padding:10px}
+.book b{font-size:13px}
+.book p{font-size:11px;color:#f1f1f1;line-height:1.4}
+.book span{display:block;background:rgba(0,0,0,.45);color:white;text-align:center;padding:8px;border-radius:8px;font-size:11px;font-weight:bold;margin-top:8px}
+h2.sec{padding:0 15px;margin:20px 0 10px}
+</style>
+</head>
+<body>
+<div id="homePage">
+<header><h1>GRACE UP</h1><p>GRACE UP DAILY - GROW DAILY WITH GOD</p></header>
+
+<div class="hero">
+<img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=800">
+<div class="hero-text"><h2>New Week, New Glory</h2><p>This is the day the Lord has made - Psalm 118:24</p></div>
+</div>
+
+<!-- COLOURED PRAYER OF THE DAY -->
+<div class="dailyCard">
+<small>🌅 PRAYER OF THE DAY - <span id="todayDate"></span></small>
+<h3 id="dailyTitle">Prayer for Today</h3>
+<p id="dailyPrayer"></p>
+<button class="btn pink" style="margin:10px 0 0;width:100%;background:white;color:#ff2e88" onclick="toggleDaily()" id="dailyBtn">▶ PLAY DAILY PRAYER</button>
+<button class="btn black" style="margin:8px 0 0;width:100%" onclick="stopAll()">⏹ STOP</button>
+</div>
+
+<!-- DAILY BIBLE VERSE - SMALL SPACE BEFORE POPULAR MANUALS -->
+<div class="verseCard">
+<small>📖 DAILY BIBLE VERSE</small>
+<h3 id="verseTitle">Verse for Today</h3>
+<p id="verseText"></p>
+<p id="verseRef" style="font-style:normal;font-weight:bold;font-size:13px"></p>
+</div>
+
+<!-- BOOKS FIRST -->
+<h2 class="sec">📖 Popular Manuals</h2>
+<p style="padding:0 15px;color:#aaa;font-size:13px;margin-top:-5px">Tap any book to read + listen</p>
+<div class="grid" id="popularGrid"></div>
+
+<button class="btn yellow" style="width:auto" onclick="showManuals()">VIEW ALL BOOKS - SEE ALL 20 →</button>
+
+<a class="btn blue" href="https://www.facebook.com/share/1Cqrqcg3Er/" target="_blank">f &nbsp; Follow Us on Facebook</a>
+<a class="btn tiktokBtn" href="https://vm.tiktok.com/ZS95yvMb7a5mN-JhkN8/" target="_blank">
+<svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+Follow Us on TikTok</a>
+</div>
+<div id="manualsPage" class="hidden">
+<header><h1>GRACE UP</h1><p>GRACE UP DAILY - GROW DAILY WITH GOD</p></header>
+<button class="btn black" onclick="showHome()">← Back to Home</button>
+<h2 style="padding:0 15px">Prayer Manuals — 20 Books</h2>
+<p style="padding:0 15px;color:#aaa;font-size:13px">Tap any book to read + listen to full long prayer</p>
+<div class="grid" id="booksGrid"></div>
+</div>
+
+<script>
+var dailyPrayers=[
+{title:"Prayer for Sunday - Rest & Thanksgiving",text:"Father, thank You for this Sunday. Thank You for keeping me through the week, thank You for life, for family, for food and for grace. Today I rest in Your love. I refuse to carry worry into a new week. Father, wash my heart, renew my strength and fill my home with peace. Let this week be a week of good news. Let helpers locate me. Let doors open. Let my testimony be full. I will praise You in the morning, I will praise You in the evening. My family will rejoice. No evil will come near us. We are covered by Your blood. Thank You Lord, for You have done great things. Amen."},
+{title:"Prayer for Monday - New Week",text:"Father, thank You for this new week. I enter this week with faith and boldness. This week will bring good news, open doors and testimonies. I will not be afraid. I will rise and shine. Every plan of the enemy against this week is cancelled. My work will prosper. My business will grow. My family will be blessed. Help will come for me from unexpected places. I will hear good news every day this week. No sickness, no accident, no loss. I walk in favour, I walk in grace, I walk in victory. This week, God will surprise me. Amen."},
+{title:"Prayer for Tuesday - Strength",text:"Lord, give me strength today. When I am weak, You are strong. When I am tired, carry me. When I want to give up, remind me that my testimony is near. Father, strengthen my hands to work, strengthen my heart to believe, strengthen my mind to stay focused. No matter what comes today, I will not fall. I will stand strong. I will overcome every challenge. I will not be put to shame. My strength is renewed like the eagle. I will run and not be weary. I will walk and not faint. Thank You Lord for strength. Amen."},
+{title:"Prayer for Wednesday - Midweek Breakthrough",text:"Father, in the middle of this week, break every barrier. I have prayed, I have waited, now is my time for breakthrough. Let help come for me. Let doors open. Let money come. Let favour speak for me. Every delay is broken. Every closed door is opened. Before Sunday, I will testify. My story will change. My family will rejoice. No more shame, no more delay, no more crying. God, do what only You can do. Surprise me this week. Let my midweek become my miracle week. Amen."},
+{title:"Prayer for Thursday - Favour",text:"Lord, let favour go before me today. Let people help me without me begging. Let my name be remembered for good in offices, in markets, everywhere. Where others are rejected, I will be accepted. Where others fail, I will succeed. Favour will speak for me. Favour will open doors for me. Favour will bring money to me. Favour will bring helpers to me. I am favoured by God and by men. Today, someone will call me with good news. Today, someone will bless me. I receive favour. Amen."},
+{title:"Prayer for Friday - Provision",text:"Father, You are my provider. You know what I need before I ask. Bless the work of my hands. Provide for my needs and my family. Money will come, help will come, food will not lack in my house. Open the windows of heaven and pour blessings upon me. Let my business grow. Let my salary increase. Let debt be cancelled. I will not borrow to survive. I will lend to nations. My hands will be blessed. My store will be full. My family will eat and be satisfied. Thank You Father for provision. Amen."},
+{title:"Prayer for Saturday - Protection",text:"Lord, protect me and my family today. Cover us with Your blood. No accident, no evil, no sickness, no attack will come near us. Wherever we go, Your angels will go with us. Our going out is blessed, our coming in is blessed. Our house is safe. Our children are safe. Our journey is safe. Every evil plan against us is cancelled. We sleep in peace, we wake in joy. No fear will rule our home. God is our protector, God is our shield. We are safe in You. Amen."}
+];
+
+var dailyVerses=[
+{title:"Verse for Sunday",text:"Come to me, all you who are weary and burdened, and I will give you rest.",ref:"Matthew 11:28"},
+{title:"Verse for Monday",text:"Commit to the Lord whatever you do, and he will establish your plans.",ref:"Proverbs 16:3"},
+{title:"Verse for Tuesday",text:"I can do all this through him who gives me strength.",ref:"Philippians 4:13"},
+{title:"Verse for Wednesday",text:"But those who hope in the Lord will renew their strength. They will soar on wings like eagles.",ref:"Isaiah 40:31"},
+{title:"Verse for Thursday",text:"For I know the plans I have for you, declares the Lord, plans to prosper you and not to harm you, plans to give you hope and a future.",ref:"Jeremiah 29:11"},
+{title:"Verse for Friday",text:"And my God will meet all your needs according to the riches of his glory in Christ Jesus.",ref:"Philippians 4:19"},
+{title:"Verse for Saturday",text:"The Lord will keep you from all harm — he will watch over your life; the Lord will watch over your coming and going both now and forevermore.",ref:"Psalm 121:7-8"}
+];
+
+// 20 BOOKS - COLOURED - ALL IMAGES DIFFERENT - NO REPEAT - LONG PRAYERS
+var books=[
+{id:1,color:"linear-gradient(135deg,#ff9a00,#ff5e00)",title:"Morning Breakthrough",img:"https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?w=600",desc:"Start your day with power, favour and open doors.",prayer:"Father, thank You for this morning. Thank You for waking me up, thank You for new mercy, thank You for new grace. I start this day with power, favour and open doors. Every good thing that belongs to me today will locate me. No delay, no disappointment, no bad news. I will rise and shine. My work today will prosper. My journey today will be safe. People will favour me today. Money will come to me today. Good news will call me today. Every plan of darkness against today is cancelled. I declare today is blessed. Today is my day of testimony. I will laugh, I will rejoice, I will testify. Father, go before me, walk with me, and fight for me today. Amen."},
+{id:2,color:"linear-gradient(135deg,#2d3436,#6c5ce7)",title:"Night Protection & Peace",img:"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600",desc:"Sleep in peace. God will guard your house and dreams.",prayer:"Father, as I sleep tonight, guard my house, guard my children, guard my dreams. No fear, no bad dream, no evil attack, no night crying. Give me peaceful sleep and wake me up in joy. Cover my house with Your blood. Send Your angels to stand at my door. Every evil visitor tonight is blocked. Every witchcraft attack is cancelled. I will sleep like a baby and wake up refreshed, strong and happy. Tomorrow will be better than today. My night is blessed, my sleep is blessed, my dreams are blessed. Thank You Lord for protection. Amen."},
+{id:3,color:"linear-gradient(135deg,#00b894,#00cec9)",title:"Healing & Restoration",img:"https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600",desc:"For sickness, pain and broken heart. God will heal you.",prayer:"Lord Jesus, You are my healer. Heal my body, heal my heart, heal my mind, heal my soul. Every sickness leave my body now. Every pain leave my body now. Every disease, whether the doctor knows it or not, leave now. By Your stripes I am healed. I will not die, I will live and testify. Restore what sickness has stolen from me. Restore my strength, restore my joy, restore my health. I will rise from this bed. I will walk, I will work, I will dance again. My body is the temple of God, sickness has no place in me. Thank You Jesus for healing. Amen."},
+{id:4,color:"linear-gradient(135deg,#fdcb6e,#e17055)",title:"Success, Money & Job",img:"https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=600",desc:"For business, workers, job seekers. Money will come.",prayer:"Father, bless the work of my hands. Open doors of job, business and money for me. Let customers come, let favour come, let my salary increase. I will not lack. I will not beg. I will not suffer. Every closed door of job is opened. Every business that was dead is coming alive. Money will come from north, south, east and west. Helpers will remember me. My CV will be selected. My interview will be successful. My business will grow bigger than my dreams. I am blessed to be a blessing. I will have more than enough. Amen."},
+{id:5,color:"linear-gradient(135deg,#fd79a8,#e84393)",title:"Family & Marriage",img:"https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600",desc:"Peace in your home, love in your marriage.",prayer:"Lord, bless my family. Bring peace, love and unity to my home. Heal every quarrel, heal every misunderstanding, heal every wound. Bless my marriage, bless my husband, bless my wife, bless my children. My home will be a home of joy, not a home of fight. No divorce, no separation, no evil will enter my home. Love will grow again. Respect will return again. Laughter will return again. My children will be blessed. My family will be an example of God's goodness. Thank You Lord for my family. Amen."},
+{id:6,color:"linear-gradient(135deg,#00cec9,#0984e3)",title:"Breakthrough & Open Doors",img:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600",desc:"When everything is blocked, God will open a way.",prayer:"Father, break every closed door in my life. Every barrier fall down. Every wall of delay fall down. I have waited long enough, now is my time. I walk into open doors, new opportunities, new favour, new blessings. Doors that men closed, God will open. Doors that I never knocked, God will open for me. My breakthrough is here. My testimony is here. No more delay. No more rejection. No more closed door. From today, doors will open for me everywhere I go. Amen."},
+{id:7,color:"linear-gradient(135deg,#a29bfe,#6c5ce7)",title:"Peace of Mind & No Fear",img:"https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=600",desc:"For anxiety, fear and heavy mind.",prayer:"Lord, calm my mind. Take away fear, worry, anxiety and overthinking. Fill me with peace that passes understanding. I will not be afraid of tomorrow. I will not be afraid of bad news. My mind is calm, my heart is calm, my spirit is calm. Every heavy load I carry, Lord take it from me. I refuse to cry in secret. I refuse to be depressed. Joy is coming back to me. Peace is coming back to me. I will sleep in peace and wake in peace. God is with me, I am not alone. Amen."},
+{id:8,color:"linear-gradient(135deg,#ff7675,#d63031)",title:"New Month Blessings",img:"https://images.unsplash.com/photo-1501139083538-0139583c060f?w=600",desc:"New month, new blessings, new testimonies.",prayer:"Father, thank You for this new month. Thank You for bringing me into a new month alive and well. This month will be better than last month. Blessings, favour, money and good news will follow me all through this month. No evil will happen to me this month. No loss, no sickness, no shame. This month I will testify. This month doors will open. This month helpers will locate me. This month my story will change. I enter this month with joy, with faith, with expectation. Good things are coming this month. Amen."},
+{id:9,color:"linear-gradient(135deg,#55efc4,#00b894)",title:"Prayer for Children",img:"https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=600",desc:"Bless your children, their future and school.",prayer:"Father, bless my children. Protect them, guide them, make them great. They will be head and not tail. They will succeed in school and in life. No evil will touch them. No bad friends will spoil them. No sickness will hold them. They will be wise, they will be strong, they will be favoured. Their future is bright. They will make me proud. They will be leaders, not followers. They will be blessed wherever they go. I cover my children with the blood of Jesus. They are safe, they are blessed, they are favoured. Amen."},
+{id:10,color:"linear-gradient(135deg,#fdcb6e,#ff7675)",title:"Prayer for Single & Marriage Partner",img:"https://images.unsplash.com/photo-1519741497674-611481863552?w=600",desc:"God will connect you to the right partner.",prayer:"Lord, if it is time for marriage, connect me to the right partner. No wrong person, no delay, no heartbreak again. The person You prepared for me will locate me. He will find me, she will find me. My marriage will be blessed, my wedding will be celebrated. I will not marry wrong. I will not marry late. I will marry right and on time. God, prepare me and prepare my partner. Give me patience to wait and wisdom to choose. My love story will end in testimony. Amen."},
+{id:11,color:"linear-gradient(135deg,#74b9ff,#0984e3)",title:"Forgiveness & New Start",img:"https://images.unsplash.com/photo-1502139214982-d0ad755818d8?w=600",desc:"Let go of past pain, start fresh.",prayer:"Father, I forgive those who hurt me. I release them, I let go of pain, anger and bitterness. Heal my heart. Wash away my past mistakes. Give me a new start. I am free, I am forgiven, I am new. My past will not control my future. My pain will become my testimony. My tears will become my joy. From today, I start fresh. New heart, new mind, new life. God has forgiven me, so I forgive myself. I will move forward and never go back. Amen."},
+{id:12,color:"linear-gradient(135deg,#2d3436,#636e72)",title:"Prayer for Deliverance",img:"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600",desc:"Break every chain, curse and evil attack.",prayer:"In the name of Jesus, every chain is broken. Every curse is cancelled. Every evil attack against my life is destroyed. Every generational curse is broken. Every evil covenant is broken. Every monitoring spirit is blinded. I am free. My family is free. My children are free. My business is free. My future is free. No weapon formed against me shall prosper. I am covered by the blood of Jesus. Darkness has no power over me. I walk in freedom, I walk in light, I walk in victory. Amen."},
+{id:13,color:"linear-gradient(135deg,#00b894,#6c5ce7)",title:"Prayer for Travel & Journey",img:"https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=600",desc:"Safe journey, no accident.",prayer:"Father, go before me on this journey. Protect me on the road, in the air, on water, everywhere. I will go in peace and return in peace. No accident, no delay, no robbery, no evil. Your angels will travel with me. My journey will be smooth. My destination will be blessed. I will arrive safely and return safely. My family waiting for me will rejoice. Every road I travel is blessed. Every vehicle I enter is covered. Thank You Lord for safe journey. Amen."},
+{id:14,color:"linear-gradient(135deg,#e17055,#fdcb6e)",title:"Prayer for Exam & Success",img:"https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600",desc:"For students - wisdom, memory, pass.",prayer:"Lord, give me wisdom and understanding. Help me to remember all I have read. Remove fear from my heart. I will pass, I will excel, I will be the best. My exam will be easy. My questions will be familiar. My result will be excellent. No carryover, no failure, no disappointment. I am blessed with a sharp mind. I will not forget. I will answer correctly. My teachers will favour me. My result will make my family proud. Success is mine. Amen."},
+{id:15,color:"linear-gradient(135deg,#ff9ff3,#f368e0)",title:"Prayer for Thanksgiving",img:"https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600",desc:"Thank God for all He has done.",prayer:"Father, thank You for life, for food, for family, for grace. Thank You for yesterday, today and tomorrow. Thank You for when I had nothing and You provided. Thank You for when I was sick and You healed me. Thank You for when I was sad and You comforted me. You have been good to me. You have been faithful to me. I will praise You forever. I will not forget Your goodness. My mouth will always be full of thanksgiving. Thank You Lord. Amen."},
+{id:16,color:"linear-gradient(135deg,#48dbfb,#0abde3)",title:"Prayer for Favour & Helpers",img:"https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600",desc:"Men will favour you, helpers will locate you.",prayer:"Lord, let helpers locate me today. Let favour speak for me in offices, in markets, everywhere. My name will be remembered for good. Someone will think of me today and bless me. Someone will call me with good news. Someone will open a door for me. I will not struggle alone. Helpers are coming from north, south, east and west. Favour will go before me. Favour will fight for me. Favour will lift me. I receive favour. Amen."},
+{id:17,color:"linear-gradient(135deg,#576574,#222f3e)",title:"Prayer for Strength in Hard Times",img:"https://images.unsplash.com/photo-1474418397713-7ede21d49118?w=600",desc:"When life is hard, God will carry you.",prayer:"Father, when I am tired, carry me. When I want to give up, strengthen me. When everybody leaves me, stay with me. I will not give up. My testimony is close. I will overcome. This hard time will not kill me, it will make me stronger. This pain will become my testimony. This delay will become my celebration. God, I trust You even when I don't understand. Hold my hand, don't let me fall. I will rise again. Amen."},
+{id:18,color:"linear-gradient(135deg,#ee5253,#ff6b6b)",title:"Father Fight My Battle",img:"https://images.unsplash.com/photo-1541963463532-d68292c34b19?w=600",desc:"Father, fight my battle. I will hold my peace.",prayer:"Father, fight my battle for me. Every enemy fighting me, fight them for me. Every person planning evil against me, turn their plan against them. I will hold my peace. I will not fight with my mouth, God will fight for me. This week, You will give me victory. Every battle is won. Every enemy is defeated. My enemies will see my testimony and be ashamed. I am victorious. God is fighting for me. Amen."},
+{id:19,color:"linear-gradient(135deg,#1dd1a1,#10ac84)",title:"Prayer for Business Growth",img:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600",desc:"Your business will grow, customers will come.",prayer:"Lord, bless my business. Let customers come from north, south, east and west. Let my business grow. No loss, only profit and increase. Every customer that comes will come back again. My goods will sell. My services will be needed. My name will be known for good. Money will not stop coming. My shop will not be empty. My account will not be empty. God, take my small business and make it big. Take my hustle and make it a company. Amen."},
+{id:20,color:"linear-gradient(135deg,#5f27cd,#341f97)",title:"New Home & New Beginnings",img:"https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600",desc:"New house, new job, new chapter.",prayer:"Father, thank You for new beginnings. Bless my new home, my new job, my new chapter. What You started in my life, You will finish. Good things are coming. I leave my old pain behind. I enter my new season with joy. My new house will be blessed. My new job will be blessed. My new chapter will be better than the old one. No carryover of shame. No carryover of pain. Everything is new. God is doing a new thing in my life. Amen."}
+];
+</script>
+<!-- BOOK DETAIL PAGE - COLOURED -->
+<div id="bookPage" class="hidden">
+<header><h1>GRACE UP</h1><p>GRACE UP DAILY - GROW DAILY WITH GOD</p></header>
+<button class="btn black" onclick="showManuals()">← Back to All Books</button>
+<button class="btn black" onclick="showHome()">🏠 Back to Home</button>
+<div id="bookCardDetail" style="margin:15px;padding:18px;border-radius:18px;color:white">
+<img id="bookImg" src="" style="width:100%;height:200px;object-fit:cover;border-radius:12px">
+<h3 id="bookTitle" style="margin-top:12px"></h3>
+<p id="bookDesc" style="color:#f1f1f1"></p>
+<p id="bookPrayer" style="font-size:16px;line-height:1.8"></p>
+<button class="btn pink" style="width:100%;margin:10px 0;background:white;color:#ff2e88" onclick="toggleBook()" id="bookBtn">▶ PLAY THIS PRAYER</button>
+<button class="btn black" style="width:100%;margin:0" onclick="stopAll()">⏹ STOP</button>
+</div>
+</div>
+
+<script>
+function showHome(){document.getElementById('homePage').classList.remove('hidden');document.getElementById('manualsPage').classList.add('hidden');document.getElementById('bookPage').classList.add('hidden');window.scrollTo(0,0);stopAll();renderPopular();}
+function showManuals(){document.getElementById('homePage').classList.add('hidden');document.getElementById('manualsPage').classList.remove('hidden');document.getElementById('bookPage').classList.add('hidden');window.scrollTo(0,0);renderBooks();}
+function openBook(id){
+  var b=books.find(x=>x.id==id);
+  document.getElementById('homePage').classList.add('hidden');
+  document.getElementById('manualsPage').classList.add('hidden');
+  document.getElementById('bookPage').classList.remove('hidden');
+  document.getElementById('bookImg').src=b.img;
+  document.getElementById('bookTitle').innerText=b.title;
+  document.getElementById('bookDesc').innerText=b.desc;
+  document.getElementById('bookPrayer').innerText=b.prayer;
+  document.getElementById('bookCardDetail').style.background=b.color;
+  document.getElementById('bookBtn').innerText="▶ PLAY THIS PRAYER";
+  window.scrollTo(0,0); stopAll();
+}
+function bookCard(b){
+  return '<div class="book" style="background:'+b.color+'" onclick="openBook('+b.id+')"><img src="'+b.img+'"><div><b>'+b.title+'</b><p>'+b.desc+'</p><span>READ + LISTEN →</span></div></div>';
+}
+function renderBooks(){
+  var g=document.getElementById('booksGrid'); g.innerHTML="";
+  books.forEach(function(b){ g.innerHTML+=bookCard(b); });
+}
+function renderPopular(){
+  var g=document.getElementById('popularGrid'); if(!g) return; g.innerHTML="";
+  books.slice(0,6).forEach(function(b){ g.innerHTML+=bookCard(b); });
+}
+</script>
+<script>
+var currentText="";
+function speak(text){
+  if('speechSynthesis' in window){
+    if(window.speechSynthesis.paused){ window.speechSynthesis.resume(); return; }
+    if(window.speechSynthesis.speaking && currentText===text){ window.speechSynthesis.pause(); return; }
+    window.speechSynthesis.cancel();
+    currentText=text;
+    var u=new SpeechSynthesisUtterance(text);
+    u.rate=0.9; u.pitch=1; u.lang='en-NG';
+    u.onend=function(){ var d=document.getElementById('dailyBtn'); if(d) d.innerText="▶ PLAY DAILY PRAYER"; var b=document.getElementById('bookBtn'); if(b) b.innerText="▶ PLAY THIS PRAYER"; };
+    window.speechSynthesis.speak(u);
+  } else { alert("Use Chrome for voice."); }
+}
+function toggleDaily(){
+  var t=document.getElementById('dailyPrayer').innerText;
+  if(window.speechSynthesis && window.speechSynthesis.paused){ window.speechSynthesis.resume(); document.getElementById('dailyBtn').innerText="⏸ PAUSE - TAP TO RESUME"; return; }
+  if(window.speechSynthesis && window.speechSynthesis.speaking){ window.speechSynthesis.pause(); document.getElementById('dailyBtn').innerText="▶ RESUME - CONTINUE FROM WHERE YOU STOPPED"; return; }
+  speak(t); document.getElementById('dailyBtn').innerText="⏸ PAUSE - TAP TO RESUME";
+}
+function toggleBook(){
+  var t=document.getElementById('bookPrayer').innerText;
+  if(window.speechSynthesis && window.speechSynthesis.paused){ window.speechSynthesis.resume(); document.getElementById('bookBtn').innerText="⏸ PAUSE - TAP TO RESUME"; return; }
+  if(window.speechSynthesis && window.speechSynthesis.speaking){ window.speechSynthesis.pause(); document.getElementById('bookBtn').innerText="▶ RESUME - CONTINUE FROM WHERE YOU STOPPED"; return; }
+  speak(t); document.getElementById('bookBtn').innerText="⏸ PAUSE - TAP TO RESUME";
+}
+function stopAll(){ if('speechSynthesis' in window) window.speechSynthesis.cancel(); var d=document.getElementById('dailyBtn'); if(d) d.innerText="▶ PLAY DAILY PRAYER"; var b=document.getElementById('bookBtn'); if(b) b.innerText="▶ PLAY THIS PRAYER"; }
+
+// DAILY PRAYER + DAILY VERSE CHANGE EVERYDAY
+var today=new Date();
+var day=today.getDay();
+var dP=dailyPrayers[day];
+var dV=dailyVerses[day];
+document.getElementById('dailyTitle').innerText=dP.title;
+document.getElementById('dailyPrayer').innerText=dP.text;
+document.getElementById('todayDate').innerText=today.toDateString();
+document.getElementById('verseTitle').innerText=dV.title;
+document.getElementById('verseText').innerText='"'+dV.text+'"';
+document.getElementById('verseRef').innerText="— "+dV.ref;
+renderPopular();
+</script>
+</body>
+</html>
