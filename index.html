@@ -223,5 +223,8 @@ document.getElementById('verseText').innerText='"'+dV.text+'"';
 document.getElementById('verseRef').innerText="— "+dV.ref;
 renderPopular();
 </script>
+<script>
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
+</script>
 </body>
 </html>
