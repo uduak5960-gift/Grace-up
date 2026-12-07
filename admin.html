@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRACE UP - Admin</title>
+<style>
+body{font-family:Arial;background:#FFF8E7;padding:20px;text-align:center}
+.box{background:white;padding:20px;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.1);margin:15px 0}
+h1{color:#B8860B}
+.num{font-size:40px;font-weight:bold;color:#333}
+input{padding:12px;width:80%;border-radius:10px;border:1px solid #ccc;font-size:16px}
+button{padding:12px 20px;background:#B8860B;color:white;border:none;border-radius:10px;font-size:16px;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div id="login">
+<h1>GRACE UP ADMIN</h1>
+<p>Enter Password to enter</p>
+<input type="password" id="pass" placeholder="Password">
+<br><button onclick="check()">Enter</button>
+<p id="err" style="color:red"></p>
+</div>
+
+<div id="dash" style="display:none">
+<h1>Welcome Admin 🙏</h1>
+<p>GRACE UP DAILY - Stats</p>
+
+<div class="box">
+<p>Total Visits</p>
+<div class="num" id="visits">...</div>
+</div>
+
+<div class="box">
+<p>Total Installed</p>
+<div class="num" id="installs">...</div>
+</div>
+
+<div class="box">
+<p>Today Visits (This Phone)</p>
+<div class="num" id="today">...</div>
+<p style="font-size:12px;color:gray">Total visits na for everybody. Today na estimate.</p>
+</div>
+
+<button onclick="location.reload()">Refresh Stats</button>
+<br><br>
+<a href="index.html">Back to App</a>
+</div>
+
+<script>
+function check(){
+  if(document.getElementById('pass').value === 'grace123'){
+    document.getElementById('login').style.display='none';
+    document.getElementById('dash').style.display='block';
+    loadStats();
+  } else {
+    document.getElementById('err').innerText='Wrong password!';
+  }
+}
+
+async function loadStats(){
+  try{
+    // Using free counter - graceup namespace
+    let v = await fetch('https://api.countapi.xyz/get/graceup-app/visits').then(r=>r.json());
+    document.getElementById('visits').innerText = v.value;
+  }catch(e){
+    document.getElementById('visits').innerText = localStorage.getItem('grace_visits') || '0 (Offline)';
+  }
+  try{
+    let ins = await fetch('https://api.countapi.xyz/get/graceup-app/installs').then(r=>r.json());
+    document.getElementById('installs').innerText = ins.value;
+  }catch(e){
+    document.getElementById('installs').innerText = '0';
+  }
+  document.getElementById('today').innerText = localStorage.getItem('grace_today') || '0';
+}
+</script>
+</body>
+</html>
