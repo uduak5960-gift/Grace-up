@@ -1,78 +1,97 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GRACE UP - Admin</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRACE UP ADMIN</title>
 <style>
-body{font-family:Arial;background:#FFF8E7;padding:20px;text-align:center}
-.box{background:white;padding:20px;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.1);margin:15px 0}
-h1{color:#B8860B}
-.num{font-size:40px;font-weight:bold;color:#333}
-input{padding:12px;width:80%;border-radius:10px;border:1px solid #ccc;font-size:16px}
-button{padding:12px 20px;background:#B8860B;color:white;border:none;border-radius:10px;font-size:16px;margin-top:10px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a0a0a;color:#fff;min-height:100vh;padding-bottom:30px}
+.top{background:linear-gradient(90deg,#9333EA,#EC4899,#F97316);padding:22px 16px;text-align:center}
+.top h1{font-size:32px;letter-spacing:2px}
+.top p{font-size:11px;letter-spacing:1px;color:#FFE9A8;margin-top:4px}
+.wrap{padding:16px}
+.card{background:linear-gradient(135deg,#EC4899,#F97316);border-radius:20px;padding:20px;margin-bottom:16px}
+.card h2{font-size:20px;margin-bottom:12px}
+.card p{font-size:14px;line-height:1.6;color:#fff}
+.box{background:#1a1a1a;border-radius:16px;padding:18px;margin-bottom:14px;border:1px solid #333}
+.box h3{color:#FACC15;font-size:14px;margin-bottom:6px}
+.box b{font-size:26px}
+input{width:100%;padding:14px;border-radius:12px;border:none;outline:none;font-size:16px;background:#222;color:#fff;margin-bottom:12px}
+button{width:100%;padding:14px;border:none;border-radius:12px;background:#fff;color:#DB2777;font-weight:900;font-size:16px;cursor:pointer}
+button.black{background:#000;color:#fff;margin-top:10px}
+.small{font-size:12px;color:#aaa;text-align:center;margin-top:12px}
+table{width:100%;font-size:13px;border-collapse:collapse;margin-top:10px}
+td{padding:8px 4px;border-bottom:1px solid #333}
 </style>
 </head>
 <body>
-
-<div id="login">
-<h1>GRACE UP ADMIN</h1>
-<p>Enter Password to enter</p>
-<input type="password" id="pass" placeholder="Password">
-<br><button onclick="check()">Enter</button>
-<p id="err" style="color:red"></p>
+<div class="top">
+<h1>GRACE UP</h1>
+<p>GRACE UP DAILY - ADMIN PANEL</p>
 </div>
 
-<div id="dash" style="display:none">
-<h1>Welcome Admin 🙏</h1>
-<p>GRACE UP DAILY - Stats</p>
-
+<div class="wrap" id="loginBox">
+<div class="card">
+<h2>Admin Login</h2>
+<p>Enter password to see Grace Up stats.</p>
+</div>
 <div class="box">
-<p>Total Visits</p>
-<div class="num" id="visits">...</div>
+<input type="password" id="pass" placeholder="Enter Admin Password">
+<button onclick="login()">ENTER ADMIN</button>
+<p class="small" id="msg"></p>
+</div>
 </div>
 
+<div class="wrap" id="dash" style="display:none">
+<div class="card">
+<h2>📊 Today Overview</h2>
+<p id="todayText">Loading...</p>
+</div>
+<div class="box"><h3>TOTAL PRAYERS PLAYED</h3><b id="totalPlay">0</b></div>
+<div class="box"><h3>TOTAL USERS (This Phone)</h3><b id="totalUsers">1</b></div>
+<div class="box"><h3>FAVOURITE PRAYER</h3><b id="favPrayer" style="font-size:16px">-</b></div>
 <div class="box">
-<p>Total Installed</p>
-<div class="num" id="installs">...</div>
+<h3>📋 ALL PRAYERS STATS</h3>
+<table id="statTable"></table>
+<a href="index.html"><i>Back to App</i></a>
+<button class="black" onclick="logout()">LOGOUT</button>
 </div>
-
-<div class="box">
-<p>Today Visits (This Phone)</p>
-<div class="num" id="today">...</div>
-<p style="font-size:12px;color:gray">Total visits na for everybody. Today na estimate.</p>
-</div>
-
-<button onclick="location.reload()">Refresh Stats</button>
-<br><br>
-<a href="index.html">Back to App</a>
+<p class="small">GRACE UP ADMIN • Grow Daily With God</p>
+<p class="small">by téchwïzärd</p>
 </div>
 
 <script>
-function check(){
-  if(document.getElementById('pass').value === 'grace123'){
-    document.getElementById('login').style.display='none';
+function login(){
+  var p=document.getElementById('pass').value;
+  if(p==='grace23'){
+    document.getElementById('loginBox').style.display='none';
     document.getElementById('dash').style.display='block';
     loadStats();
   } else {
-    document.getElementById('err').innerText='Wrong password!';
+    document.getElementById('msg').innerHTML=' ⚠️Wrong password';
   }
 }
-
-async function loadStats(){
-  try{
-    // Using free counter - graceup namespace
-    let v = await fetch('https://api.countapi.xyz/get/graceup-app/visits').then(r=>r.json());
-    document.getElementById('visits').innerText = v.value;
-  }catch(e){
-    document.getElementById('visits').innerText = localStorage.getItem('grace_visits') || '0 (Offline)';
+function logout(){
+  document.getElementById('dash').style.display='none';
+  document.getElementById('loginBox').style.display='block';
+  document.getElementById('pass').value='';
+}
+function loadStats(){
+  var stats={};
+  try{ stats=JSON.parse(localStorage.getItem('graceUpStats')||'{}'); }catch(e){}
+  var total=0, fav='-', favCount=0;
+  var html='';
+  for(var k in stats){
+    total+=stats[k];
+    if(stats[k]>favCount){favCount=stats[k]; fav=k;}
+    html+='<tr><td>'+k+'</td><td style="text-align:right"><b>'+stats[k]+'</b></td></tr>';
   }
-  try{
-    let ins = await fetch('https://api.countapi.xyz/get/graceup-app/installs').then(r=>r.json());
-    document.getElementById('installs').innerText = ins.value;
-  }catch(e){
-    document.getElementById('installs').innerText = '0';
-  }
-  document.getElementById('today').innerText = localStorage.getItem('grace_today') || '0';
+  if(!html) html='<tr><td>No data yet</td><td></td></tr>';
+  document.getElementById('totalPlay').innerText=total;
+  document.getElementById('favPrayer').innerText=fav;
+  document.getElementById('statTable').innerHTML=html;
+  document.getElementById('todayText').innerText='Total plays: '+total+' • Top prayer: '+fav;
 }
 </script>
 </body>
