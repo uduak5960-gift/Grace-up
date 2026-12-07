@@ -46,10 +46,51 @@ header p{margin:5px 0 0;font-size:11px;letter-spacing:1px;color:#ffe27a}
 .book p{font-size:11px;color:#f1f1f1;line-height:1.4}
 .book span{display:block;background:rgba(0,0,0,.45);color:white;text-align:center;padding:8px;border-radius:8px;font-size:11px;font-weight:bold;margin-top:8px}
 h2.sec{padding:0 15px;margin:20px 0 10px}
+/* === ADDED ONLY: AUTH + PROFILE + NOTIFICATION === */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:10px 15px;background:#0f0f1a;position:sticky;top:0;z-index:50}
+.topbar b{font-size:14px;letter-spacing:1px}
+.topbar button{background:#fff;color:#000;border:none;padding:8px 12px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:12px}
+.authOverlay{position:fixed;inset:0;background:#0f0f1a;z-index:100;overflow:auto;padding:20px}
+.authBox{max-width:380px;margin:20px auto;background:#1a1a2e;padding:22px;border-radius:18px}
+.authBox h1{text-align:center;margin:0;font-size:30px}
+.authBox p{text-align:center;color:#ffe27a;font-size:11px;letter-spacing:1px}
+.authBox input{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:none;background:#0f0f1a;color:white;font-size:14px}
+.authBox button{width:100%;padding:14px;border:none;border-radius:12px;font-weight:bold;cursor:pointer;margin-top:8px}
+.linkBtn{background:none!important;color:#ffd700!important;text-decoration:underline;font-size:13px}
+.profileCard{background:#1a1a2e;margin:15px;padding:18px;border-radius:18px;text-align:center}
+.profileAvatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#7b2ff7,#ff2e88);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:bold;margin:0 auto 10px}
+.notifBox{background:#1a1a2e;margin:0 15px 15px;padding:15px;border-radius:15px}
+.notifBox label{font-size:13px;display:block;margin:8px 0 4px}
+.notifBox input,.notifBox select{width:100%;padding:11px;border-radius:10px;border:none;background:#0f0f1a;color:white}
 </style>
 </head>
 <body>
+<!-- ADDED ONLY: LOGIN / SIGN UP SCREEN -->
+<div id="authScreen" class="authOverlay">
+<div class="authBox">
+<h1>GRACE UP</h1><p>GRACE UP DAILY - GROW DAILY WITH GOD</p>
+<div id="loginBox">
+<h3 style="text-align:center">Welcome Back 🙏</h3>
+<input id="loginEmail" type="email" placeholder="Email">
+<input id="loginPass" type="password" placeholder="Password">
+<button style="background:#ff2e88;color:white" onclick="doLogin()">LOGIN</button>
+<button class="linkBtn" onclick="showSignup()">No account? Sign Up</button>
+</div>
+<div id="signupBox" class="hidden">
+<h3 style="text-align:center">Create Account 🙏</h3>
+<input id="suName" placeholder="Full Name">
+<input id="suEmail" type="email" placeholder="Email">
+<input id="suPass" type="password" placeholder="Password (min 4)">
+<button style="background:linear-gradient(90deg,#ffcc00,#ff8c00);color:black" onclick="doSignup()">SIGN UP</button>
+<button class="linkBtn" onclick="showLogin()">Already have account? Login</button>
+</div>
+<p id="authMsg" style="color:#ff8c00;font-size:13px"></p>
+</div>
+</div>
+
 <div id="homePage">
+<!-- ADDED ONLY: TOP BAR WITH PROFILE + NOTIFICATION -->
+<div class="topbar"><b>👋 <span id="helloName">Welcome</span></b><div><button onclick="showProfile()">👤 Profile</button> <button onclick="askNotif()">🔔 Notify</button></div></div>
 <header><h1>GRACE UP</h1><p>GRACE UP DAILY - GROW DAILY WITH GOD</p></header>
 
 <div class="hero">
@@ -85,13 +126,39 @@ h2.sec{padding:0 15px;margin:20px 0 10px}
 <a class="btn tiktokBtn" href="https://vm.tiktok.com/ZS95yvMb7a5mN-JhkN8/" target="_blank">
 <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
 Follow Us on TikTok</a>
-</div>
-<div id="manualsPage" class="hidden">
+  </div>
+  <div id="manualsPage" class="hidden">
 <header><h1>GRACE UP</h1><p>GRACE UP DAILY - GROW DAILY WITH GOD</p></header>
 <button class="btn black" onclick="showHome()">← Back to Home</button>
 <h2 style="padding:0 15px">Prayer Manuals — 20 Books</h2>
 <p style="padding:0 15px;color:#aaa;font-size:13px">Tap any book to read + listen to full long prayer</p>
 <div class="grid" id="booksGrid"></div>
+</div>
+
+<!-- ADDED ONLY: PROFILE PAGE -->
+<div id="profilePage" class="hidden">
+<header><h1>GRACE UP</h1><p>GRACE UP DAILY - GROW DAILY WITH GOD</p></header>
+<button class="btn black" onclick="showHome()">← Back to Home</button>
+<div class="profileCard">
+<div class="profileAvatar" id="profileAvatar">G</div>
+<h2 id="profileName">Guest</h2>
+<p id="profileEmail" style="color:#aaa"></p>
+<p id="profileSince" style="color:#ffe27a;font-size:13px"></p>
+<button class="btn pink" style="width:100%;margin:10px 0 0" onclick="editName()">✏️ Change Name</button>
+<button class="btn black" style="width:100%;margin:8px 0 0" onclick="doLogout()">🚪 LOGOUT</button>
+</div>
+<div class="notifBox">
+<h3 style="margin:0">🔔 Notifications</h3>
+<p style="color:#aaa;font-size:13px">Turn on daily prayer reminders</p>
+<label>Morning Reminder</label>
+<select id="notifMorning"><option value="06:00">6:00 AM</option><option value="07:00">7:00 AM</option><option value="08:00">8:00 AM</option></select>
+<label>Night Reminder</label>
+<select id="notifNight"><option value="21:00">9:00 PM</option><option value="20:00">8:00 PM</option><option value="22:00">10:00 PM</option></select>
+<label><input type="checkbox" id="notifOn" checked style="width:auto"> Enable Notifications</label>
+<button class="btn yellow" style="width:100%;margin:10px 0 0" onclick="saveNotifSettings()">SAVE NOTIFICATION SETTINGS</button>
+<button class="btn black" style="width:100%;margin:8px 0 0" onclick="testNotif()">🔔 TEST NOTIFICATION NOW</button>
+<p id="notifStatus" style="font-size:12px;color:#aaa"></p>
+</div>
 </div>
 
 <script>
@@ -104,8 +171,7 @@ var dailyPrayers=[
 {title:"Prayer for Friday - Provision",text:"Father, You are my provider. You know what I need before I ask. Bless the work of my hands. Provide for my needs and my family. Money will come, help will come, food will not lack in my house. Open the windows of heaven and pour blessings upon me. Let my business grow. Let my salary increase. Let debt be cancelled. I will not borrow to survive. I will lend to nations. My hands will be blessed. My store will be full. My family will eat and be satisfied. Thank You Father for provision. Amen."},
 {title:"Prayer for Saturday - Protection",text:"Lord, protect me and my family today. Cover us with Your blood. No accident, no evil, no sickness, no attack will come near us. Wherever we go, Your angels will go with us. Our going out is blessed, our coming in is blessed. Our house is safe. Our children are safe. Our journey is safe. Every evil plan against us is cancelled. We sleep in peace, we wake in joy. No fear will rule our home. God is our protector, God is our shield. We are safe in You. Amen."}
 ];
-
-var dailyVerses=[
+  var dailyVerses=[
 {title:"Verse for Sunday",text:"Come to me, all you who are weary and burdened, and I will give you rest.",ref:"Matthew 11:28"},
 {title:"Verse for Monday",text:"Commit to the Lord whatever you do, and he will establish your plans.",ref:"Proverbs 16:3"},
 {title:"Verse for Tuesday",text:"I can do all this through him who gives me strength.",ref:"Philippians 4:13"},
@@ -127,7 +193,7 @@ var books=[
 {id:8,color:"linear-gradient(135deg,#ff7675,#d63031)",title:"New Month Blessings",img:"https://images.unsplash.com/photo-1501139083538-0139583c060f?w=600",desc:"New month, new blessings, new testimonies.",prayer:"Father, thank You for this new month. Thank You for bringing me into a new month alive and well. This month will be better than last month. Blessings, favour, money and good news will follow me all through this month. No evil will happen to me this month. No loss, no sickness, no shame. This month I will testify. This month doors will open. This month helpers will locate me. This month my story will change. I enter this month with joy, with faith, with expectation. Good things are coming this month. Amen."},
 {id:9,color:"linear-gradient(135deg,#55efc4,#00b894)",title:"Prayer for Children",img:"https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=600",desc:"Bless your children, their future and school.",prayer:"Father, bless my children. Protect them, guide them, make them great. They will be head and not tail. They will succeed in school and in life. No evil will touch them. No bad friends will spoil them. No sickness will hold them. They will be wise, they will be strong, they will be favoured. Their future is bright. They will make me proud. They will be leaders, not followers. They will be blessed wherever they go. I cover my children with the blood of Jesus. They are safe, they are blessed, they are favoured. Amen."},
 {id:10,color:"linear-gradient(135deg,#fdcb6e,#ff7675)",title:"Prayer for Single & Marriage Partner",img:"https://images.unsplash.com/photo-1519741497674-611481863552?w=600",desc:"God will connect you to the right partner.",prayer:"Lord, if it is time for marriage, connect me to the right partner. No wrong person, no delay, no heartbreak again. The person You prepared for me will locate me. He will find me, she will find me. My marriage will be blessed, my wedding will be celebrated. I will not marry wrong. I will not marry late. I will marry right and on time. God, prepare me and prepare my partner. Give me patience to wait and wisdom to choose. My love story will end in testimony. Amen."},
-{id:11,color:"linear-gradient(135deg,#74b9ff,#0984e3)",title:"Forgiveness & New Start",img:"https://images.unsplash.com/photo-1502139214982-d0ad755818d8?w=600",desc:"Let go of past pain, start fresh.",prayer:"Father, I forgive those who hurt me. I release them, I let go of pain, anger and bitterness. Heal my heart. Wash away my past mistakes. Give me a new start. I am free, I am forgiven, I am new. My past will not control my future. My pain will become my testimony. My tears will become my joy. From today, I start fresh. New heart, new mind, new life. God has forgiven me, so I forgive myself. I will move forward and never go back. Amen."},
+  {id:11,color:"linear-gradient(135deg,#74b9ff,#0984e3)",title:"Forgiveness & New Start",img:"https://images.unsplash.com/photo-1502139214982-d0ad755818d8?w=600",desc:"Let go of past pain, start fresh.",prayer:"Father, I forgive those who hurt me. I release them, I let go of pain, anger and bitterness. Heal my heart. Wash away my past mistakes. Give me a new start. I am free, I am forgiven, I am new. My past will not control my future. My pain will become my testimony. My tears will become my joy. From today, I start fresh. New heart, new mind, new life. God has forgiven me, so I forgive myself. I will move forward and never go back. Amen."},
 {id:12,color:"linear-gradient(135deg,#2d3436,#636e72)",title:"Prayer for Deliverance",img:"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600",desc:"Break every chain, curse and evil attack.",prayer:"In the name of Jesus, every chain is broken. Every curse is cancelled. Every evil attack against my life is destroyed. Every generational curse is broken. Every evil covenant is broken. Every monitoring spirit is blinded. I am free. My family is free. My children are free. My business is free. My future is free. No weapon formed against me shall prosper. I am covered by the blood of Jesus. Darkness has no power over me. I walk in freedom, I walk in light, I walk in victory. Amen."},
 {id:13,color:"linear-gradient(135deg,#00b894,#6c5ce7)",title:"Prayer for Travel & Journey",img:"https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=600",desc:"Safe journey, no accident.",prayer:"Father, go before me on this journey. Protect me on the road, in the air, on water, everywhere. I will go in peace and return in peace. No accident, no delay, no robbery, no evil. Your angels will travel with me. My journey will be smooth. My destination will be blessed. I will arrive safely and return safely. My family waiting for me will rejoice. Every road I travel is blessed. Every vehicle I enter is covered. Thank You Lord for safe journey. Amen."},
 {id:14,color:"linear-gradient(135deg,#e17055,#fdcb6e)",title:"Prayer for Exam & Success",img:"https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600",desc:"For students - wisdom, memory, pass.",prayer:"Lord, give me wisdom and understanding. Help me to remember all I have read. Remove fear from my heart. I will pass, I will excel, I will be the best. My exam will be easy. My questions will be familiar. My result will be excellent. No carryover, no failure, no disappointment. I am blessed with a sharp mind. I will not forget. I will answer correctly. My teachers will favour me. My result will make my family proud. Success is mine. Amen."},
@@ -153,15 +219,27 @@ var books=[
 <button class="btn black" style="width:100%;margin:0" onclick="stopAll()">⏹ STOP</button>
 </div>
 </div>
-
 <script>
-function showHome(){document.getElementById('homePage').classList.remove('hidden');document.getElementById('manualsPage').classList.add('hidden');document.getElementById('bookPage').classList.add('hidden');window.scrollTo(0,0);stopAll();renderPopular();}
-function showManuals(){document.getElementById('homePage').classList.add('hidden');document.getElementById('manualsPage').classList.remove('hidden');document.getElementById('bookPage').classList.add('hidden');window.scrollTo(0,0);renderBooks();}
+function showHome(){document.getElementById('homePage').classList.remove('hidden');document.getElementById('manualsPage').classList.add('hidden');document.getElementById('bookPage').classList.add('hidden');document.getElementById('profilePage').classList.add('hidden');window.scrollTo(0,0);stopAll();renderPopular();}
+function showManuals(){document.getElementById('homePage').classList.add('hidden');document.getElementById('manualsPage').classList.remove('hidden');document.getElementById('bookPage').classList.add('hidden');document.getElementById('profilePage').classList.add('hidden');window.scrollTo(0,0);renderBooks();}
+function showProfile(){
+  var u=getCurrentUser();
+  if(!u){document.getElementById('authScreen').classList.remove('hidden');return;}
+  document.getElementById('homePage').classList.add('hidden');document.getElementById('manualsPage').classList.add('hidden');document.getElementById('bookPage').classList.add('hidden');document.getElementById('profilePage').classList.remove('hidden');
+  document.getElementById('profileName').innerText=u.name;
+  document.getElementById('profileEmail').innerText=u.email;
+  document.getElementById('profileAvatar').innerText=u.name.charAt(0).toUpperCase();
+  document.getElementById('profileSince').innerText="Member since: "+(u.created||"Today");
+  var s=loadNotifSettings();
+  document.getElementById('notifMorning').value=s.morning;document.getElementById('notifNight').value=s.night;document.getElementById('notifOn').checked=s.on;
+  window.scrollTo(0,0);stopAll();
+}
 function openBook(id){
   var b=books.find(x=>x.id==id);
   document.getElementById('homePage').classList.add('hidden');
   document.getElementById('manualsPage').classList.add('hidden');
   document.getElementById('bookPage').classList.remove('hidden');
+  document.getElementById('profilePage').classList.add('hidden');
   document.getElementById('bookImg').src=b.img;
   document.getElementById('bookTitle').innerText=b.title;
   document.getElementById('bookDesc').innerText=b.desc;
@@ -222,6 +300,84 @@ document.getElementById('verseTitle').innerText=dV.title;
 document.getElementById('verseText').innerText='"'+dV.text+'"';
 document.getElementById('verseRef').innerText="— "+dV.ref;
 renderPopular();
+</script>
+<script>
+// === ADDED ONLY: LOGIN / SIGNUP / PROFILE / NOTIFICATION LOGIC ===
+function getUsers(){try{return JSON.parse(localStorage.getItem('grace_users')||'[]')}catch(e){return[]}}
+function saveUsers(u){localStorage.setItem('grace_users',JSON.stringify(u))}
+function getCurrentUser(){try{return JSON.parse(localStorage.getItem('grace_current')||'null')}catch(e){return null}}
+function setCurrentUser(u){localStorage.setItem('grace_current',JSON.stringify(u))}
+function showSignup(){document.getElementById('loginBox').classList.add('hidden');document.getElementById('signupBox').classList.remove('hidden')}
+function showLogin(){document.getElementById('signupBox').classList.add('hidden');document.getElementById('loginBox').classList.remove('hidden')}
+function doSignup(){
+  var name=document.getElementById('suName').value.trim();
+  var email=document.getElementById('suEmail').value.trim().toLowerCase();
+  var pass=document.getElementById('suPass').value;
+  var msg=document.getElementById('authMsg');
+  if(!name||!email||!pass){msg.innerText="Fill all fields";return}
+  if(pass.length<4){msg.innerText="Password must be at least 4 characters";return}
+  var users=getUsers();
+  if(users.find(x=>x.email===email)){msg.innerText="This email already exists. Please Login.";showLogin();return}
+  var user={name:name,email:email,pass:pass,created:new Date().toDateString()};
+  users.push(user);saveUsers(users);setCurrentUser(user);
+  document.getElementById('authScreen').classList.add('hidden');
+  updateHello();alert("Welcome "+name+"! Account created 🙏");
+}
+function doLogin(){
+  var email=document.getElementById('loginEmail').value.trim().toLowerCase();
+  var pass=document.getElementById('loginPass').value;
+  var msg=document.getElementById('authMsg');
+  var users=getUsers();
+  var user=users.find(x=>x.email===email && x.pass===pass);
+  if(!user){msg.innerText="Wrong email or password. If new, Sign Up.";return}
+  setCurrentUser(user);document.getElementById('authScreen').classList.add('hidden');updateHello();
+}
+function doLogout(){localStorage.removeItem('grace_current');location.reload()}
+function editName(){
+  var u=getCurrentUser();if(!u)return;
+  var n=prompt("Enter new name",u.name);if(!n)return;
+  u.name=n.trim();setCurrentUser(u);
+  var users=getUsers();var idx=users.findIndex(x=>x.email===u.email);if(idx>-1){users[idx].name=u.name;saveUsers(users)}
+  updateHello();showProfile();
+}
+function updateHello(){
+  var u=getCurrentUser();
+  if(u){document.getElementById('helloName').innerText=u.name;document.getElementById('authScreen').classList.add('hidden')}
+  else{document.getElementById('authScreen').classList.remove('hidden')}
+}
+function loadNotifSettings(){try{return JSON.parse(localStorage.getItem('grace_notif')||'{"morning":"06:00","night":"21:00","on":true}')}catch(e){return{morning:"06:00",night:"21:00",on:true}}}
+function saveNotifSettings(){
+  var s={morning:document.getElementById('notifMorning').value,night:document.getElementById('notifNight').value,on:document.getElementById('notifOn').checked};
+  localStorage.setItem('grace_notif',JSON.stringify(s));
+  document.getElementById('notifStatus').innerText="Saved! Reminders: "+s.morning+" & "+s.night;
+  askNotif();
+}
+function askNotif(){
+  if(!("Notification" in window)){alert("Your browser no support notification");return}
+  if(Notification.permission==="granted"){testNotif();return}
+  Notification.requestPermission().then(function(p){if(p==="granted"){testNotif()}else{alert("Please allow notification in browser settings")}});
+}
+function testNotif(){
+  if(!("Notification" in window))return;
+  if(Notification.permission==="granted"){new Notification("GRACE UP 🙏",{body:"Time to pray! Your daily prayer is ready."})}
+  else{askNotif()}
+}
+function checkNotif(){
+  var s=loadNotifSettings();if(!s.on)return;
+  var now=new Date();var hh=String(now.getHours()).padStart(2,'0')+":"+String(now.getMinutes()).padStart(2,'0');
+  var key="grace_notified_"+now.toDateString()+"_"+hh;
+  if(localStorage.getItem(key))return;
+  if(hh===s.morning||hh===s.night){
+    localStorage.setItem(key,"1");
+    if("Notification" in window && Notification.permission==="granted"){
+      var isMorning=hh===s.morning;
+      new Notification(isMorning?"🌅 Morning Prayer - GRACE UP":"🌙 Night Prayer - GRACE UP",{body:isMorning?"Start your day with God. Open GRACE UP to pray.":"Time to end your day with God. Open GRACE UP to pray."});
+    }
+  }
+}
+setInterval(checkNotif,30000);
+updateHello();
+checkNotif();
 </script>
 <script>
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
