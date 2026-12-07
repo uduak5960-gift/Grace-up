@@ -382,5 +382,16 @@ checkNotif();
 <script>
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
 </script>
+  <script>
+// GRACE UP - Visitor Counter
+fetch('https://api.countapi.xyz/hit/graceup-app/visits').catch(e=>{});
+let t = parseInt(localStorage.getItem('grace_today')||'0')+1;
+localStorage.setItem('grace_today', t);
+
+// Count Install
+window.addEventListener('beforeinstallprompt', ()=>{
+  fetch('https://api.countapi.xyz/hit/graceup-app/installs').catch(e=>{});
+});
+  </script>
 </body>
 </html>
