@@ -19,12 +19,10 @@ header p{margin:5px 0 0;font-size:11px;letter-spacing:1px;color:#ffe27a}
 .hero-text{position:absolute;bottom:0;left:0;right:0;padding:15px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
 .hero-text h2{margin:0;font-size:23px;color:#ffd700}
 .hero-text p{margin:3px 0;font-size:12px;color:#ddd}
-/* COLOURED PRAYER OF THE DAY */
 .dailyCard{background:linear-gradient(135deg,#7b2ff7,#ff2e88,#ff8c00);color:white;margin:15px;padding:18px;border-radius:18px;box-shadow:0 8px 20px rgba(255,46,136,.4)}
 .dailyCard small{color:#ffe27a;font-weight:bold}
 .dailyCard h3{margin:8px 0;color:white}
 .dailyCard p{line-height:1.7;font-size:15px}
-/* COLOURED BIBLE VERSE */
 .verseCard{background:linear-gradient(135deg,#00b894,#00cec9,#0984e3);color:white;margin:15px;padding:16px;border-radius:18px}
 .verseCard small{color:#ffe27a;font-weight:bold}
 .verseCard h3{margin:6px 0}
@@ -38,7 +36,6 @@ header p{margin:5px 0 0;font-size:11px;letter-spacing:1px;color:#ffe27a}
 .tiktokBtn svg{width:18px;height:18px;fill:white}
 .hidden{display:none}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px 15px}
-/* COLOURED BOOKS - NO MORE WHITE */
 .book{border-radius:15px;overflow:hidden;cursor:pointer;color:white;box-shadow:0 6px 15px rgba(0,0,0,.3)}
 .book img{width:100%;height:110px;object-fit:cover;display:block}
 .book div{padding:10px}
@@ -46,7 +43,6 @@ header p{margin:5px 0 0;font-size:11px;letter-spacing:1px;color:#ffe27a}
 .book p{font-size:11px;color:#f1f1f1;line-height:1.4}
 .book span{display:block;background:rgba(0,0,0,.45);color:white;text-align:center;padding:8px;border-radius:8px;font-size:11px;font-weight:bold;margin-top:8px}
 h2.sec{padding:0 15px;margin:20px 0 10px}
-/* === ADDED ONLY: AUTH + PROFILE + NOTIFICATION === */
 .topbar{display:flex;justify-content:space-between;align-items:center;padding:10px 15px;background:#0f0f1a;position:sticky;top:0;z-index:50}
 .topbar b{font-size:14px;letter-spacing:1px}
 .topbar button{background:#fff;color:#000;border:none;padding:8px 12px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:12px}
@@ -58,14 +54,23 @@ h2.sec{padding:0 15px;margin:20px 0 10px}
 .authBox button{width:100%;padding:14px;border:none;border-radius:12px;font-weight:bold;cursor:pointer;margin-top:8px}
 .linkBtn{background:none!important;color:#ffd700!important;text-decoration:underline;font-size:13px}
 .profileCard{background:#1a1a2e;margin:15px;padding:18px;border-radius:18px;text-align:center}
-.profileAvatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#7b2ff7,#ff2e88);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:bold;margin:0 auto 10px}
+.profileAvatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#7b2ff7,#ff2e88);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:bold;margin:0 auto 10px;overflow:hidden;cursor:pointer;position:relative;border:3px solid #ffd700}
+.profileAvatar img{width:100%;height:100%;object-fit:cover;display:block}
+.profileAvatar span{font-size:32px;font-weight:bold}
+.avatarHint{font-size:11px;color:#aaa;margin-top:6px}
 .notifBox{background:#1a1a2e;margin:0 15px 15px;padding:15px;border-radius:15px}
 .notifBox label{font-size:13px;display:block;margin:8px 0 4px}
 .notifBox input,.notifBox select{width:100%;padding:11px;border-radius:10px;border:none;background:#0f0f1a;color:white}
+.customDrop{position:relative;margin-bottom:8px}
+.dropBtn{width:100%;padding:12px;border-radius:10px;border:none;background:#0f0f1a;color:white;text-align:left;font-size:14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.dropList{position:absolute;left:0;right:0;top:100%;background:#2a2a45;border-radius:10px;margin-top:4px;z-index:99;overflow:hidden;display:none;box-shadow:0 10px 25px rgba(0,0,0,.5)}
+.dropList div{padding:12px 14px;font-size:14px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.08)}
+.dropList div:last-child{border-bottom:none}
+.dropList div:hover,.dropList div.sel{background:#7b2ff7}
 </style>
 </head>
 <body>
-<!-- ADDED ONLY: LOGIN / SIGN UP SCREEN -->
+<!-- LOGIN / SIGN UP SCREEN -->
 <div id="authScreen" class="authOverlay">
 <div class="authBox">
 <h1>GRACE UP</h1><p>GRACE UP DAILY - GROW DAILY WITH GOD</p>
@@ -89,7 +94,6 @@ h2.sec{padding:0 15px;margin:20px 0 10px}
 </div>
 
 <div id="homePage">
-<!-- ADDED ONLY: TOP BAR WITH PROFILE + NOTIFICATION -->
 <div class="topbar"><b>👋 <span id="helloName">Welcome</span></b><div><button onclick="showProfile()">👤 Profile</button> <button onclick="askNotif()">🔔 Notify</button></div></div>
 <header><h1>GRACE UP</h1><p>GRACE UP DAILY - GROW DAILY WITH GOD</p></header>
 
@@ -98,7 +102,6 @@ h2.sec{padding:0 15px;margin:20px 0 10px}
 <div class="hero-text"><h2>New Week, New Glory</h2><p>This is the day the Lord has made - Psalm 118:24</p></div>
 </div>
 
-<!-- COLOURED PRAYER OF THE DAY -->
 <div class="dailyCard">
 <small>🌅 PRAYER OF THE DAY - <span id="todayDate"></span></small>
 <h3 id="dailyTitle">Prayer for Today</h3>
@@ -107,7 +110,6 @@ h2.sec{padding:0 15px;margin:20px 0 10px}
 <button class="btn black" style="margin:8px 0 0;width:100%" onclick="stopAll()">⏹ STOP</button>
 </div>
 
-<!-- DAILY BIBLE VERSE - SMALL SPACE BEFORE POPULAR MANUALS -->
 <div class="verseCard">
 <small>📖 DAILY BIBLE VERSE</small>
 <h3 id="verseTitle">Verse for Today</h3>
@@ -115,7 +117,6 @@ h2.sec{padding:0 15px;margin:20px 0 10px}
 <p id="verseRef" style="font-style:normal;font-weight:bold;font-size:13px"></p>
 </div>
 
-<!-- BOOKS FIRST -->
 <h2 class="sec">PRAYER MANUALS</h2>
 <p style="padding:0 15px;color:#aaa;font-size:13px;margin-top:-5px">Tap any book to read + listen</p>
 <div class="grid" id="popularGrid"></div>
@@ -126,21 +127,22 @@ h2.sec{padding:0 15px;margin:20px 0 10px}
 <a class="btn tiktokBtn" href="https://vm.tiktok.com/ZS95yvMb7a5mN-JhkN8/" target="_blank">
 <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
 Follow Us on TikTok</a>
-  </div>
-  <div id="manualsPage" class="hidden">
+</div>
+<div id="manualsPage" class="hidden">
 <header><h1>GRACE UP</h1><p>GRACE UP DAILY - GROW DAILY WITH GOD</p></header>
 <button class="btn black" onclick="showHome()">← Back to Home</button>
 <h2 style="padding:0 15px">Prayer Manuals — 20 Books</h2>
 <p style="padding:0 15px;color:#aaa;font-size:13px">Tap any book to read + listen to full long prayer</p>
 <div class="grid" id="booksGrid"></div>
-</div>
-
-<!-- ADDED ONLY: PROFILE PAGE -->
+  </div>
+  <!-- PROFILE PAGE - FIXED -->
 <div id="profilePage" class="hidden">
 <header><h1>GRACE UP</h1><p>GRACE UP DAILY - GROW DAILY WITH GOD</p></header>
 <button class="btn black" onclick="showHome()">← Back to Home</button>
 <div class="profileCard">
-<div class="profileAvatar" id="profileAvatar">G</div>
+<div class="profileAvatar" id="profileAvatar" onclick="document.getElementById('picInput').click()"><span id="avatarLetter">G</span></div>
+<input type="file" id="picInput" accept="image/*" style="display:none" onchange="uploadProfilePic(event)">
+<p class="avatarHint">Tap picture to change 📷</p>
 <h2 id="profileName">Guest</h2>
 <p id="profileEmail" style="color:#aaa"></p>
 <p id="profileSince" style="color:#ffe27a;font-size:13px"></p>
@@ -151,16 +153,31 @@ Follow Us on TikTok</a>
 <h3 style="margin:0">🔔 Notifications</h3>
 <p style="color:#aaa;font-size:13px">Turn on daily prayer reminders</p>
 <label>Morning Reminder</label>
-<select id="notifMorning"><option value="06:00">6:00 AM</option><option value="07:00">7:00 AM</option><option value="08:00">8:00 AM</option></select>
+<div class="customDrop">
+<button class="dropBtn" id="morningBtn" onclick="toggleDrop('morningList')">8:00 AM <span>▼</span></button>
+<div class="dropList" id="morningList">
+<div data-val="06:00" onclick="pickTime('morning','06:00','6:00 AM')">6:00 AM</div>
+<div data-val="07:00" onclick="pickTime('morning','07:00','7:00 AM')">7:00 AM</div>
+<div data-val="08:00" onclick="pickTime('morning','08:00','8:00 AM')">8:00 AM</div>
+<div data-val="09:00" onclick="pickTime('morning','09:00','9:00 AM')">9:00 AM</div>
+</div>
+</div>
 <label>Night Reminder</label>
-<select id="notifNight"><option value="21:00">9:00 PM</option><option value="20:00">8:00 PM</option><option value="22:00">10:00 PM</option></select>
+<div class="customDrop">
+<button class="dropBtn" id="nightBtn" onclick="toggleDrop('nightList')">8:00 PM <span>▼</span></button>
+<div class="dropList" id="nightList">
+<div data-val="19:00" onclick="pickTime('night','19:00','7:00 PM')">7:00 PM</div>
+<div data-val="20:00" onclick="pickTime('night','20:00','8:00 PM')">8:00 PM</div>
+<div data-val="21:00" onclick="pickTime('night','21:00','9:00 PM')">9:00 PM</div>
+<div data-val="22:00" onclick="pickTime('night','22:00','10:00 PM')">10:00 PM</div>
+</div>
+</div>
 <label><input type="checkbox" id="notifOn" checked style="width:auto"> Enable Notifications</label>
 <button class="btn yellow" style="width:100%;margin:10px 0 0" onclick="saveNotifSettings()">SAVE NOTIFICATION SETTINGS</button>
 <button class="btn black" style="width:100%;margin:8px 0 0" onclick="testNotif()">🔔 TEST NOTIFICATION NOW</button>
 <p id="notifStatus" style="font-size:12px;color:#aaa"></p>
 </div>
 </div>
-
 <script>
 var dailyPrayers=[
 {title:"Prayer for Sunday - Rest & Thanksgiving",text:"Father, thank You for this Sunday. Thank You for keeping me through the week, thank You for life, for family, for food and for grace. Today I rest in Your love. I refuse to carry worry into a new week. Father, wash my heart, renew my strength and fill my home with peace. Let this week be a week of good news. Let helpers locate me. Let doors open. Let my testimony be full. I will praise You in the morning, I will praise You in the evening. My family will rejoice. No evil will come near us. We are covered by Your blood. Thank You Lord, for You have done great things. Amen."},
@@ -171,7 +188,7 @@ var dailyPrayers=[
 {title:"Prayer for Friday - Provision",text:"Father, You are my provider. You know what I need before I ask. Bless the work of my hands. Provide for my needs and my family. Money will come, help will come, food will not lack in my house. Open the windows of heaven and pour blessings upon me. Let my business grow. Let my salary increase. Let debt be cancelled. I will not borrow to survive. I will lend to nations. My hands will be blessed. My store will be full. My family will eat and be satisfied. Thank You Father for provision. Amen."},
 {title:"Prayer for Saturday - Protection",text:"Lord, protect me and my family today. Cover us with Your blood. No accident, no evil, no sickness, no attack will come near us. Wherever we go, Your angels will go with us. Our going out is blessed, our coming in is blessed. Our house is safe. Our children are safe. Our journey is safe. Every evil plan against us is cancelled. We sleep in peace, we wake in joy. No fear will rule our home. God is our protector, God is our shield. We are safe in You. Amen."}
 ];
-  var dailyVerses=[
+var dailyVerses=[
 {title:"Verse for Sunday",text:"Come to me, all you who are weary and burdened, and I will give you rest.",ref:"Matthew 11:28"},
 {title:"Verse for Monday",text:"Commit to the Lord whatever you do, and he will establish your plans.",ref:"Proverbs 16:3"},
 {title:"Verse for Tuesday",text:"I can do all this through him who gives me strength.",ref:"Philippians 4:13"},
@@ -180,9 +197,7 @@ var dailyPrayers=[
 {title:"Verse for Friday",text:"And my God will meet all your needs according to the riches of his glory in Christ Jesus.",ref:"Philippians 4:19"},
 {title:"Verse for Saturday",text:"The Lord will keep you from all harm — he will watch over your life; the Lord will watch over your coming and going both now and forevermore.",ref:"Psalm 121:7-8"}
 ];
-
-// 20 BOOKS - COLOURED - ALL IMAGES DIFFERENT - NO REPEAT - LONG PRAYERS
-var books=[
+  var books=[
 {id:1,color:"linear-gradient(135deg,#ff9a00,#ff5e00)",title:"Morning Breakthrough",img:"https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?w=600",desc:"Start your day with power, favour and open doors.",prayer:"Father, thank You for this morning. Thank You for waking me up, thank You for new mercy, thank You for new grace. I start this day with power, favour and open doors. Every good thing that belongs to me today will locate me. No delay, no disappointment, no bad news. I will rise and shine. My work today will prosper. My journey today will be safe. People will favour me today. Money will come to me today. Good news will call me today. Every plan of darkness against today is cancelled. I declare today is blessed. Today is my day of testimony. I will laugh, I will rejoice, I will testify. Father, go before me, walk with me, and fight for me today. Amen."},
 {id:2,color:"linear-gradient(135deg,#2d3436,#6c5ce7)",title:"Night Protection & Peace",img:"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600",desc:"Sleep in peace. God will guard your house and dreams.",prayer:"Father, as I sleep tonight, guard my house, guard my children, guard my dreams. No fear, no bad dream, no evil attack, no night crying. Give me peaceful sleep and wake me up in joy. Cover my house with Your blood. Send Your angels to stand at my door. Every evil visitor tonight is blocked. Every witchcraft attack is cancelled. I will sleep like a baby and wake up refreshed, strong and happy. Tomorrow will be better than today. My night is blessed, my sleep is blessed, my dreams are blessed. Thank You Lord for protection. Amen."},
 {id:3,color:"linear-gradient(135deg,#00b894,#00cec9)",title:"Healing & Restoration",img:"https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600",desc:"For sickness, pain and broken heart. God will heal you.",prayer:"Lord Jesus, You are my healer. Heal my body, heal my heart, heal my mind, heal my soul. Every sickness leave my body now. Every pain leave my body now. Every disease, whether the doctor knows it or not, leave now. By Your stripes I am healed. I will not die, I will live and testify. Restore what sickness has stolen from me. Restore my strength, restore my joy, restore my health. I will rise from this bed. I will walk, I will work, I will dance again. My body is the temple of God, sickness has no place in me. Thank You Jesus for healing. Amen."},
@@ -193,7 +208,7 @@ var books=[
 {id:8,color:"linear-gradient(135deg,#ff7675,#d63031)",title:"New Month Blessings",img:"https://images.unsplash.com/photo-1501139083538-0139583c060f?w=600",desc:"New month, new blessings, new testimonies.",prayer:"Father, thank You for this new month. Thank You for bringing me into a new month alive and well. This month will be better than last month. Blessings, favour, money and good news will follow me all through this month. No evil will happen to me this month. No loss, no sickness, no shame. This month I will testify. This month doors will open. This month helpers will locate me. This month my story will change. I enter this month with joy, with faith, with expectation. Good things are coming this month. Amen."},
 {id:9,color:"linear-gradient(135deg,#55efc4,#00b894)",title:"Prayer for Children",img:"https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=600",desc:"Bless your children, their future and school.",prayer:"Father, bless my children. Protect them, guide them, make them great. They will be head and not tail. They will succeed in school and in life. No evil will touch them. No bad friends will spoil them. No sickness will hold them. They will be wise, they will be strong, they will be favoured. Their future is bright. They will make me proud. They will be leaders, not followers. They will be blessed wherever they go. I cover my children with the blood of Jesus. They are safe, they are blessed, they are favoured. Amen."},
 {id:10,color:"linear-gradient(135deg,#fdcb6e,#ff7675)",title:"Prayer for Single & Marriage Partner",img:"https://images.unsplash.com/photo-1519741497674-611481863552?w=600",desc:"God will connect you to the right partner.",prayer:"Lord, if it is time for marriage, connect me to the right partner. No wrong person, no delay, no heartbreak again. The person You prepared for me will locate me. He will find me, she will find me. My marriage will be blessed, my wedding will be celebrated. I will not marry wrong. I will not marry late. I will marry right and on time. God, prepare me and prepare my partner. Give me patience to wait and wisdom to choose. My love story will end in testimony. Amen."},
-  {id:11,color:"linear-gradient(135deg,#74b9ff,#0984e3)",title:"Forgiveness & New Start",img:"https://images.unsplash.com/photo-1502139214982-d0ad755818d8?w=600",desc:"Let go of past pain, start fresh.",prayer:"Father, I forgive those who hurt me. I release them, I let go of pain, anger and bitterness. Heal my heart. Wash away my past mistakes. Give me a new start. I am free, I am forgiven, I am new. My past will not control my future. My pain will become my testimony. My tears will become my joy. From today, I start fresh. New heart, new mind, new life. God has forgiven me, so I forgive myself. I will move forward and never go back. Amen."},
+{id:11,color:"linear-gradient(135deg,#74b9ff,#0984e3)",title:"Forgiveness & New Start",img:"https://images.unsplash.com/photo-1502139214982-d0ad755818d8?w=600",desc:"Let go of past pain, start fresh.",prayer:"Father, I forgive those who hurt me. I release them, I let go of pain, anger and bitterness. Heal my heart. Wash away my past mistakes. Give me a new start. I am free, I am forgiven, I am new. My past will not control my future. My pain will become my testimony. My tears will become my joy. From today, I start fresh. New heart, new mind, new life. God has forgiven me, so I forgive myself. I will move forward and never go back. Amen."},
 {id:12,color:"linear-gradient(135deg,#2d3436,#636e72)",title:"Prayer for Deliverance",img:"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600",desc:"Break every chain, curse and evil attack.",prayer:"In the name of Jesus, every chain is broken. Every curse is cancelled. Every evil attack against my life is destroyed. Every generational curse is broken. Every evil covenant is broken. Every monitoring spirit is blinded. I am free. My family is free. My children are free. My business is free. My future is free. No weapon formed against me shall prosper. I am covered by the blood of Jesus. Darkness has no power over me. I walk in freedom, I walk in light, I walk in victory. Amen."},
 {id:13,color:"linear-gradient(135deg,#00b894,#6c5ce7)",title:"Prayer for Travel & Journey",img:"https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=600",desc:"Safe journey, no accident.",prayer:"Father, go before me on this journey. Protect me on the road, in the air, on water, everywhere. I will go in peace and return in peace. No accident, no delay, no robbery, no evil. Your angels will travel with me. My journey will be smooth. My destination will be blessed. I will arrive safely and return safely. My family waiting for me will rejoice. Every road I travel is blessed. Every vehicle I enter is covered. Thank You Lord for safe journey. Amen."},
 {id:14,color:"linear-gradient(135deg,#e17055,#fdcb6e)",title:"Prayer for Exam & Success",img:"https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600",desc:"For students - wisdom, memory, pass.",prayer:"Lord, give me wisdom and understanding. Help me to remember all I have read. Remove fear from my heart. I will pass, I will excel, I will be the best. My exam will be easy. My questions will be familiar. My result will be excellent. No carryover, no failure, no disappointment. I am blessed with a sharp mind. I will not forget. I will answer correctly. My teachers will favour me. My result will make my family proud. Success is mine. Amen."},
@@ -205,193 +220,232 @@ var books=[
 {id:20,color:"linear-gradient(135deg,#5f27cd,#341f97)",title:"New Home & New Beginnings",img:"https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600",desc:"New house, new job, new chapter.",prayer:"Father, thank You for new beginnings. Bless my new home, my new job, my new chapter. What You started in my life, You will finish. Good things are coming. I leave my old pain behind. I enter my new season with joy. My new house will be blessed. My new job will be blessed. My new chapter will be better than the old one. No carryover of shame. No carryover of pain. Everything is new. God is doing a new thing in my life. Amen."}
 ];
 </script>
-<!-- BOOK DETAIL PAGE - COLOURED -->
-<div id="bookPage" class="hidden">
-<header><h1>GRACE UP</h1><p>GRACE UP DAILY - GROW DAILY WITH GOD</p></header>
-<button class="btn black" onclick="showManuals()">← Back to All Books</button>
-<button class="btn black" onclick="showHome()">🏠 Back to Home</button>
-<div id="bookCardDetail" style="margin:15px;padding:18px;border-radius:18px;color:white">
-<img id="bookImg" src="" style="width:100%;height:200px;object-fit:cover;border-radius:12px">
-<h3 id="bookTitle" style="margin-top:12px"></h3>
-<p id="bookDesc" style="color:#f1f1f1"></p>
-<p id="bookPrayer" style="font-size:16px;line-height:1.8"></p>
-<button class="btn pink" style="width:100%;margin:10px 0;background:white;color:#ff2e88" onclick="toggleBook()" id="bookBtn">▶ PLAY THIS PRAYER</button>
-<button class="btn black" style="width:100%;margin:0" onclick="stopAll()">⏹ STOP</button>
-</div>
+<div id="bookDetailPage" class="hidden">
+<button class="btn black" onclick="goBackFromBook()">← Back</button>
+<div id="bookDetailContent" style="padding:0 15px 20px"></div>
 </div>
 <script>
-function showHome(){document.getElementById('homePage').classList.remove('hidden');document.getElementById('manualsPage').classList.add('hidden');document.getElementById('bookPage').classList.add('hidden');document.getElementById('profilePage').classList.add('hidden');window.scrollTo(0,0);stopAll();renderPopular();}
-function showManuals(){document.getElementById('homePage').classList.add('hidden');document.getElementById('manualsPage').classList.remove('hidden');document.getElementById('bookPage').classList.add('hidden');document.getElementById('profilePage').classList.add('hidden');window.scrollTo(0,0);renderBooks();}
-function showProfile(){
-  var u=getCurrentUser();
-  if(!u){document.getElementById('authScreen').classList.remove('hidden');return;}
-  document.getElementById('homePage').classList.add('hidden');document.getElementById('manualsPage').classList.add('hidden');document.getElementById('bookPage').classList.add('hidden');document.getElementById('profilePage').classList.remove('hidden');
-  document.getElementById('profileName').innerText=u.name;
-  document.getElementById('profileEmail').innerText=u.email;
-  document.getElementById('profileAvatar').innerText=u.name.charAt(0).toUpperCase();
-  document.getElementById('profileSince').innerText="Member since: "+(u.created||"Today");
-  var s=loadNotifSettings();
-  document.getElementById('notifMorning').value=s.morning;document.getElementById('notifNight').value=s.night;document.getElementById('notifOn').checked=s.on;
-  window.scrollTo(0,0);stopAll();
+function renderBooks(){
+let pop=document.getElementById("popularGrid");let all=document.getElementById("booksGrid");pop.innerHTML="";all.innerHTML="";
+books.slice(0,6).forEach(b=>{pop.innerHTML+='<div class="book" style="background:'+b.color+'" onclick="openBook('+b.id+')"><img src="'+b.img+'"><div><b>'+b.title+'</b><p>'+b.desc+'</p><span>READ + LISTEN</span></div></div>'});
+books.forEach(b=>{all.innerHTML+='<div class="book" style="background:'+b.color+'" onclick="openBook('+b.id+')"><img src="'+b.img+'"><div><b>'+b.title+'</b><p>'+b.desc+'</p><span>READ + LISTEN</span></div></div>'});
+}
+function loadHome(){
+let d=new Date();let day=d.getDay();
+let p=dailyPrayers[day];let v=dailyVerses[day];
+document.getElementById("todayDate").innerText=d.toDateString();
+document.getElementById("dailyTitle").innerText=p.title;
+document.getElementById("dailyPrayer").innerText=p.text;
+document.getElementById("verseTitle").innerText=v.title;
+document.getElementById("verseText").innerText='"'+v.text+'"';
+document.getElementById("verseRef").innerText="- "+v.ref;
+window.currentDaily=p;
 }
 function openBook(id){
-  var b=books.find(x=>x.id==id);
-  document.getElementById('homePage').classList.add('hidden');
-  document.getElementById('manualsPage').classList.add('hidden');
-  document.getElementById('bookPage').classList.remove('hidden');
-  document.getElementById('profilePage').classList.add('hidden');
-  document.getElementById('bookImg').src=b.img;
-  document.getElementById('bookTitle').innerText=b.title;
-  document.getElementById('bookDesc').innerText=b.desc;
-  document.getElementById('bookPrayer').innerText=b.prayer;
-  document.getElementById('bookCardDetail').style.background=b.color;
-  document.getElementById('bookBtn').innerText="▶ PLAY THIS PRAYER";
-  window.scrollTo(0,0); stopAll();
+let b=books.find(x=>x.id===id);if(!b)return;
+window.currentBook=b;
+document.getElementById("homePage").classList.add("hidden");
+document.getElementById("manualsPage").classList.add("hidden");
+document.getElementById("profilePage").classList.add("hidden");
+let d=document.getElementById("bookDetailPage");d.classList.remove("hidden");
+document.getElementById("bookDetailContent").innerHTML='<div style="border-radius:15px;overflow:hidden"><img src="'+b.img+'" style="width:100%;height:200px;object-fit:cover"></div><h2 style="margin:15px 0 5px">'+b.title+'</h2><p style="color:#aaa">'+b.desc+'</p><div style="background:#1a1a2e;padding:18px;border-radius:15px;line-height:1.8;font-size:15px">'+b.prayer+'</div><button class="btn pink" style="width:100%;margin:15px 0 0" onclick="speakBook()">▶ PLAY THIS PRAYER</button><button class="btn black" style="width:100%;margin:8px 0 0" onclick="stopAll()">⏹ STOP</button>';
+window.scrollTo(0,0);
 }
-function bookCard(b){
-  return '<div class="book" style="background:'+b.color+'" onclick="openBook('+b.id+')"><img src="'+b.img+'"><div><b>'+b.title+'</b><p>'+b.desc+'</p><span>READ + LISTEN →</span></div></div>';
+function goBackFromBook(){
+document.getElementById("bookDetailPage").classList.add("hidden");
+if(window.fromManuals){document.getElementById("manualsPage").classList.remove("hidden");window.fromManuals=false;}
+else{document.getElementById("homePage").classList.remove("hidden");}
 }
-function renderBooks(){
-  var g=document.getElementById('booksGrid'); g.innerHTML="";
-  books.forEach(function(b){ g.innerHTML+=bookCard(b); });
+function showHome(){
+document.getElementById("homePage").classList.remove("hidden");
+document.getElementById("manualsPage").classList.add("hidden");
+document.getElementById("profilePage").classList.add("hidden");
+document.getElementById("bookDetailPage").classList.add("hidden");
+window.scrollTo(0,0);
 }
-function renderPopular(){
-  var g=document.getElementById('popularGrid'); if(!g) return; g.innerHTML="";
-  books.slice(0,6).forEach(function(b){ g.innerHTML+=bookCard(b); });
+function showManuals(){
+window.fromManuals=true;
+document.getElementById("homePage").classList.add("hidden");
+document.getElementById("manualsPage").classList.remove("hidden");
+document.getElementById("profilePage").classList.add("hidden");
+document.getElementById("bookDetailPage").classList.add("hidden");
+window.scrollTo(0,0);
 }
-</script>
-<script>
-var currentText="";
-function speak(text){
-  if('speechSynthesis' in window){
-    if(window.speechSynthesis.paused){ window.speechSynthesis.resume(); return; }
-    if(window.speechSynthesis.speaking && currentText===text){ window.speechSynthesis.pause(); return; }
-    window.speechSynthesis.cancel();
-    currentText=text;
-    var u=new SpeechSynthesisUtterance(text);
-    u.rate=0.9; u.pitch=1; u.lang='en-NG';
-    u.onend=function(){ var d=document.getElementById('dailyBtn'); if(d) d.innerText="▶ PLAY DAILY PRAYER"; var b=document.getElementById('bookBtn'); if(b) b.innerText="▶ PLAY THIS PRAYER"; };
-    window.speechSynthesis.speak(u);
-  } else { alert("Use Chrome for voice."); }
+function showProfile(){
+document.getElementById("homePage").classList.add("hidden");
+document.getElementById("manualsPage").classList.add("hidden");
+document.getElementById("bookDetailPage").classList.add("hidden");
+document.getElementById("profilePage").classList.remove("hidden");
+window.scrollTo(0,0);
+loadProfileInfo();
+}
+  </script>
+  <script>
+var currentUtter=null;var isSpeaking=false;
+function speakText(text,onEnd){
+stopAll();
+let u=new SpeechSynthesisUtterance(text);
+u.rate=0.9;u.pitch=1;u.lang='en-US';
+u.onend=function(){isSpeaking=false;let b=document.getElementById("dailyBtn");if(b)b.innerText="▶ PLAY DAILY PRAYER";if(onEnd)onEnd();};
+u.onerror=function(){isSpeaking=false;};
+currentUtter=u;isSpeaking=true;
+speechSynthesis.speak(u);
 }
 function toggleDaily(){
-  var t=document.getElementById('dailyPrayer').innerText;
-  if(window.speechSynthesis && window.speechSynthesis.paused){ window.speechSynthesis.resume(); document.getElementById('dailyBtn').innerText="⏸ PAUSE - TAP TO RESUME"; return; }
-  if(window.speechSynthesis && window.speechSynthesis.speaking){ window.speechSynthesis.pause(); document.getElementById('dailyBtn').innerText="▶ RESUME - CONTINUE FROM WHERE YOU STOPPED"; return; }
-  speak(t); document.getElementById('dailyBtn').innerText="⏸ PAUSE - TAP TO RESUME";
+if(isSpeaking){stopAll();return;}
+let p=window.currentDaily;if(!p)return;
+document.getElementById("dailyBtn").innerText="⏸ PAUSE - TAP TO STOP";
+speakText(p.title+". "+p.text,function(){document.getElementById("dailyBtn").innerText="▶ PLAY DAILY PRAYER";});
 }
-function toggleBook(){
-  var t=document.getElementById('bookPrayer').innerText;
-  if(window.speechSynthesis && window.speechSynthesis.paused){ window.speechSynthesis.resume(); document.getElementById('bookBtn').innerText="⏸ PAUSE - TAP TO RESUME"; return; }
-  if(window.speechSynthesis && window.speechSynthesis.speaking){ window.speechSynthesis.pause(); document.getElementById('bookBtn').innerText="▶ RESUME - CONTINUE FROM WHERE YOU STOPPED"; return; }
-  speak(t); document.getElementById('bookBtn').innerText="⏸ PAUSE - TAP TO RESUME";
+function speakBook(){
+if(isSpeaking){stopAll();return;}
+let b=window.currentBook;if(!b)return;
+speakText(b.title+". "+b.prayer);
 }
-function stopAll(){ if('speechSynthesis' in window) window.speechSynthesis.cancel(); var d=document.getElementById('dailyBtn'); if(d) d.innerText="▶ PLAY DAILY PRAYER"; var b=document.getElementById('bookBtn'); if(b) b.innerText="▶ PLAY THIS PRAYER"; }
-
-// DAILY PRAYER + DAILY VERSE CHANGE EVERYDAY
-var today=new Date();
-var day=today.getDay();
-var dP=dailyPrayers[day];
-var dV=dailyVerses[day];
-document.getElementById('dailyTitle').innerText=dP.title;
-document.getElementById('dailyPrayer').innerText=dP.text;
-document.getElementById('todayDate').innerText=today.toDateString();
-document.getElementById('verseTitle').innerText=dV.title;
-document.getElementById('verseText').innerText='"'+dV.text+'"';
-document.getElementById('verseRef').innerText="— "+dV.ref;
-renderPopular();
-</script>
-<script>
-// === ADDED ONLY: LOGIN / SIGNUP / PROFILE / NOTIFICATION LOGIC ===
-function getUsers(){try{return JSON.parse(localStorage.getItem('grace_users')||'[]')}catch(e){return[]}}
-function saveUsers(u){localStorage.setItem('grace_users',JSON.stringify(u))}
-function getCurrentUser(){try{return JSON.parse(localStorage.getItem('grace_current')||'null')}catch(e){return null}}
-function setCurrentUser(u){localStorage.setItem('grace_current',JSON.stringify(u))}
-function showSignup(){document.getElementById('loginBox').classList.add('hidden');document.getElementById('signupBox').classList.remove('hidden')}
-function showLogin(){document.getElementById('signupBox').classList.add('hidden');document.getElementById('loginBox').classList.remove('hidden')}
+function stopAll(){
+try{speechSynthesis.cancel();}catch(e){}
+isSpeaking=false;currentUtter=null;
+let b=document.getElementById("dailyBtn");if(b)b.innerText="▶ PLAY DAILY PRAYER";
+}
+  </script>
+  <script>
+function showSignup(){document.getElementById("loginBox").classList.add("hidden");document.getElementById("signupBox").classList.remove("hidden");}
+function showLogin(){document.getElementById("signupBox").classList.add("hidden");document.getElementById("loginBox").classList.remove("hidden");}
 function doSignup(){
-  var name=document.getElementById('suName').value.trim();
-  var email=document.getElementById('suEmail').value.trim().toLowerCase();
-  var pass=document.getElementById('suPass').value;
-  var msg=document.getElementById('authMsg');
-  if(!name||!email||!pass){msg.innerText="Fill all fields";return}
-  if(pass.length<4){msg.innerText="Password must be at least 4 characters";return}
-  var users=getUsers();
-  if(users.find(x=>x.email===email)){msg.innerText="This email already exists. Please Login.";showLogin();return}
-  var user={name:name,email:email,pass:pass,created:new Date().toDateString()};
-  users.push(user);saveUsers(users);setCurrentUser(user);
-  document.getElementById('authScreen').classList.add('hidden');
-  updateHello();alert("Welcome "+name+"! Account created 🙏");
+let n=document.getElementById("suName").value.trim();
+let e=document.getElementById("suEmail").value.trim().toLowerCase();
+let p=document.getElementById("suPass").value;
+if(!n||!e||!p){document.getElementById("authMsg").innerText="Fill all fields";return;}
+if(p.length<4){document.getElementById("authMsg").innerText="Password too short";return;}
+let users=JSON.parse(localStorage.getItem("gu_users")||"[]");
+if(users.find(u=>u.email===e)){document.getElementById("authMsg").innerText="Email already exists, Login";return;}
+let user={name:n,email:e,pass:p,created:new Date().toDateString(),pic:""};
+users.push(user);localStorage.setItem("gu_users",JSON.stringify(users));
+localStorage.setItem("gu_current",JSON.stringify(user));
+document.getElementById("authMsg").innerText="Account created! Welcome "+n;
+setTimeout(()=>{document.getElementById("authScreen").style.display="none";loadHome();renderBooks();loadProfileInfo();},800);
 }
 function doLogin(){
-  var email=document.getElementById('loginEmail').value.trim().toLowerCase();
-  var pass=document.getElementById('loginPass').value;
-  var msg=document.getElementById('authMsg');
-  var users=getUsers();
-  var user=users.find(x=>x.email===email && x.pass===pass);
-  if(!user){msg.innerText="Wrong email or password. If new, Sign Up.";return}
-  setCurrentUser(user);document.getElementById('authScreen').classList.add('hidden');updateHello();
+let e=document.getElementById("loginEmail").value.trim().toLowerCase();
+let p=document.getElementById("loginPass").value;
+let users=JSON.parse(localStorage.getItem("gu_users")||"[]");
+let user=users.find(u=>u.email===e&&u.pass===p);
+if(!user){document.getElementById("authMsg").innerText="Wrong email or password";return;}
+localStorage.setItem("gu_current",JSON.stringify(user));
+document.getElementById("authScreen").style.display="none";loadHome();renderBooks();loadProfileInfo();
 }
-function doLogout(){localStorage.removeItem('grace_current');location.reload()}
+function doLogout(){
+localStorage.removeItem("gu_current");
+location.reload();
+}
 function editName(){
-  var u=getCurrentUser();if(!u)return;
-  var n=prompt("Enter new name",u.name);if(!n)return;
-  u.name=n.trim();setCurrentUser(u);
-  var users=getUsers();var idx=users.findIndex(x=>x.email===u.email);if(idx>-1){users[idx].name=u.name;saveUsers(users)}
-  updateHello();showProfile();
+let u=JSON.parse(localStorage.getItem("gu_current")||"null");if(!u)return;
+let nn=prompt("Enter new name",u.name);if(!nn)return;
+u.name=nn.trim();
+let users=JSON.parse(localStorage.getItem("gu_users")||"[]");
+let idx=users.findIndex(x=>x.email===u.email);if(idx>-1)users[idx].name=u.name;
+localStorage.setItem("gu_users",JSON.stringify(users));
+localStorage.setItem("gu_current",JSON.stringify(u));
+loadProfileInfo();
 }
-function updateHello(){
-  var u=getCurrentUser();
-  if(u){document.getElementById('helloName').innerText=u.name;document.getElementById('authScreen').classList.add('hidden')}
-  else{document.getElementById('authScreen').classList.remove('hidden')}
+function loadProfileInfo(){
+let u=JSON.parse(localStorage.getItem("gu_current")||"null");if(!u)return;
+document.getElementById("helloName").innerText=u.name;
+document.getElementById("profileName").innerText=u.name;
+document.getElementById("profileEmail").innerText=u.email;
+document.getElementById("profileSince").innerText="Member since "+(u.created||"");
+let av=document.getElementById("profileAvatar");
+let letter=document.getElementById("avatarLetter");
+if(u.pic){
+av.innerHTML='<img src="'+u.pic+'">';
+}else{
+av.innerHTML='<span>'+(u.name?u.name.charAt(0).toUpperCase():"G")+'</span>';
 }
-function loadNotifSettings(){try{return JSON.parse(localStorage.getItem('grace_notif')||'{"morning":"06:00","night":"21:00","on":true}')}catch(e){return{morning:"06:00",night:"21:00",on:true}}}
+}
+function uploadProfilePic(e){
+let file=e.target.files[0];if(!file)return;
+let reader=new FileReader();
+reader.onload=function(ev){
+let u=JSON.parse(localStorage.getItem("gu_current")||"null");if(!u)return;
+u.pic=ev.target.result;
+let users=JSON.parse(localStorage.getItem("gu_users")||"[]");
+let idx=users.findIndex(x=>x.email===u.email);if(idx>-1)users[idx].pic=u.pic;
+localStorage.setItem("gu_users",JSON.stringify(users));
+localStorage.setItem("gu_current",JSON.stringify(u));
+loadProfileInfo();
+alert("Profile picture updated! 📷");
+};
+reader.readAsDataURL(file);
+}
+  </script>
+  <script>
+var selMorning="08:00";var selNight="20:00";
+function toggleDrop(id){
+var el=document.getElementById(id);
+var isOpen=el.style.display==="block";
+document.getElementById("morningList").style.display="none";
+document.getElementById("nightList").style.display="none";
+if(!isOpen)el.style.display="block";
+}
+function pickTime(which,val,label){
+if(which==="morning"){selMorning=val;document.getElementById("morningBtn").innerHTML=label+' <span>▼</span>';}
+else{selNight=val;document.getElementById("nightBtn").innerHTML=label+' <span>▼</span>';}
+document.getElementById("morningList").style.display="none";
+document.getElementById("nightList").style.display="none";
+document.querySelectorAll(".dropList div").forEach(d=>d.classList.remove("sel"));
+event.target.classList.add("sel");
+}
+document.addEventListener("click",function(e){
+if(!e.target.closest(".customDrop")){
+document.getElementById("morningList").style.display="none";
+document.getElementById("nightList").style.display="none";
+}
+});
 function saveNotifSettings(){
-  var s={morning:document.getElementById('notifMorning').value,night:document.getElementById('notifNight').value,on:document.getElementById('notifOn').checked};
-  localStorage.setItem('grace_notif',JSON.stringify(s));
-  document.getElementById('notifStatus').innerText="Saved! Reminders: "+s.morning+" & "+s.night;
-  askNotif();
+let on=document.getElementById("notifOn").checked;
+localStorage.setItem("gu_notif",JSON.stringify({on:on,morning:selMorning,night:selNight}));
+let mLabel=document.getElementById("morningBtn").innerText;
+let nLabel=document.getElementById("nightBtn").innerText;
+document.getElementById("notifStatus").innerText="Saved ✅ Morning: "+mLabel+" | Night: "+nLabel+" | "+(on?"ON":"OFF");
+alert("Saved! Morning "+mLabel+" - Night "+nLabel);
 }
-function askNotif(){
-  if(!("Notification" in window)){alert("Your browser no support notification");return}
-  if(Notification.permission==="granted"){testNotif();return}
-  Notification.requestPermission().then(function(p){if(p==="granted"){testNotif()}else{alert("Please allow notification in browser settings")}});
+function loadNotifSettings(){
+let s=JSON.parse(localStorage.getItem("gu_notif")||"null");
+if(s){
+selMorning=s.morning||"08:00";selNight=s.night||"20:00";
+document.getElementById("notifOn").checked=s.on!==false;
+let mMap={"06:00":"6:00 AM","07:00":"7:00 AM","08:00":"8:00 AM","09:00":"9:00 AM"};
+let nMap={"19:00":"7:00 PM","20:00":"8:00 PM","21:00":"9:00 PM","22:00":"10:00 PM"};
+if(mMap[selMorning])document.getElementById("morningBtn").innerHTML=mMap[selMorning]+' <span>▼</span>';
+if(nMap[selNight])document.getElementById("nightBtn").innerHTML=nMap[selNight]+' <span>▼</span>';
+}
 }
 function testNotif(){
-  if(!("Notification" in window))return;
-  if(Notification.permission==="granted"){new Notification("GRACE UP 🙏",{body:"Time to pray! Your daily prayer is ready."})}
-  else{askNotif()}
+if(Notification.permission!=="granted"){Notification.requestPermission().then(p=>{if(p==="granted")new Notification("GRACE UP 🙏",{body:"Test notification working! Your daily prayers will come at 8AM & 8PM."});});}
+else{new Notification("GRACE UP 🙏",{body:"Test notification working! Your daily prayers will come at 8AM & 8PM."});}
+}
+function askNotif(){
+showProfile();
+if("Notification" in window){
+if(Notification.permission==="default"){Notification.requestPermission();}
+}
 }
 function checkNotif(){
-  var s=loadNotifSettings();if(!s.on)return;
-  var now=new Date();var hh=String(now.getHours()).padStart(2,'0')+":"+String(now.getMinutes()).padStart(2,'0');
-  var key="grace_notified_"+now.toDateString()+"_"+hh;
-  if(localStorage.getItem(key))return;
-  if(hh===s.morning||hh===s.night){
-    localStorage.setItem(key,"1");
-    if("Notification" in window && Notification.permission==="granted"){
-      var isMorning=hh===s.morning;
-      new Notification(isMorning?"🌅 Morning Prayer - GRACE UP":"🌙 Night Prayer - GRACE UP",{body:isMorning?"Start your day with God. Open GRACE UP to pray.":"Time to end your day with God. Open GRACE UP to pray."});
-    }
-  }
+let s=JSON.parse(localStorage.getItem("gu_notif")||"null");if(!s||!s.on)return;
+if(Notification.permission!=="granted")return;
+let now=new Date();let hm=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+let last=localStorage.getItem("gu_lastNotif")||"";
+if((hm===s.morning||hm===s.night)&&last!==hm+"-"+now.toDateString()){
+localStorage.setItem("gu_lastNotif",hm+"-"+now.toDateString());
+let msg=hm===s.morning?"Good Morning! 🌅 Time for your Morning Prayer - Open GRACE UP":"Good Evening! 🌙 Time for your Night Prayer - Open GRACE UP";
+new Notification("GRACE UP 🙏",{body:msg});
+}
 }
 setInterval(checkNotif,30000);
-updateHello();
-checkNotif();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}
+let saved=JSON.parse(localStorage.getItem("gu_current")||"null");
+if(saved){document.getElementById("authScreen").style.display="none";loadHome();renderBooks();loadProfileInfo();loadNotifSettings();}
+else{loadHome();renderBooks();loadNotifSettings();}
 </script>
-<script>
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
-</script>
-  <script>
-// GRACE UP - Visitor Counter
-fetch('https://api.countapi.xyz/hit/graceup-app/visits').catch(e=>{});
-let t = parseInt(localStorage.getItem('grace_today')||'0')+1;
-localStorage.setItem('grace_today', t);
-
-// Count Install
-window.addEventListener('beforeinstallprompt', ()=>{
-  fetch('https://api.countapi.xyz/hit/graceup-app/installs').catch(e=>{});
-});
-  </script>
 </body>
 </html>
